@@ -60,12 +60,76 @@ def check_toolbox(design, prefix, height, origin=(0, 0, 0), rotated=False):
     for name, value in (
         ("height", height), ("length", 400), ("depth", 300),
         ("inlet_l", 394), ("inlet_d", 248), ("lid_h", 20), ("floor_z", 23),
-        ("foot_h", 10), ("recess", 10),
+        ("foot_h", 15), ("recess", 10),
     ):
         close(p[prefix + name], value)
+    if prefix == "tb_":
+        for name, value in (("l", 30), ("w", 23), ("end", 20), ("front", 37), ("rear", 8)):
+            close(p["tb_foot_" + name], value)
     close(p[prefix + "height"] - p[prefix + "lid_h"] - p[prefix + "floor_z"], height - 43)
-    case_volume = 400 * 300 * (height - 30) - 394 * 248 * (height - 43)
-    case_volume += 23040 - 145600 - 2 * 40 * 6 * 26 - 2 * 42 * 7 * 10
+    # Independent signed volumes/centroids: shell, cavity, photo-derived foot rows,
+    # front grip cut/bridge, latch pockets and case portions of the hinge pockets.
+    # The 1 mm foot join overlap is already inside the shell, not extra foot volume.
+    case_pieces = (
+        (400 * 300 * (height - 35), (0, 0, (height - 5) / 2)),
+        (-394 * 248 * (height - 43), (0, 0, (height + 3) / 2)),
+        (2 * 30 * 23 * 15, (0, -101.5, 7.5)),
+        (2 * 30 * 23 * 15, (0, 130.5, 7.5)),
+        (-260 * 20 * 32, (0, -140, 34)),
+        (260 * 8 * 10, (0, -146, 45)),
+        (-2 * 40 * 6 * 26, (0, -147, height - 33)),
+        (-2 * 42 * 7 * 10, (0, 146.5, height - 25)),
+    )
+    case_volume = sum(volume for volume, _ in case_pieces)
+    case_center = tuple(
+        sum(volume * center[axis] for volume, center in case_pieces) / case_volume
+        for axis in range(3)
+    )
+    if rotated:
+        case_center = (-case_center[1], case_center[0], case_center[2])
+    # Actual measured COM catches front/rear symmetry or a mirrored foot layout;
+    # matching named parameter values alone would not prove that geometry changed.
+    for actual, target, offset in zip(b[prefix + "Case"]["center_of_mass"], case_center, origin):
+        close(actual, target + offset)
+    # Query real joined-body faces: whole-case bounds cannot locate individual pads.
+    foot_centers = [(x, y, 0) for x in (-165, 165) for y in (-101.5, 130.5)]
+    if rotated:
+        foot_centers = [(-y, x, z) for x, y, z in foot_centers]
+    foot_centers = sorted(tuple(c + o for c, o in zip(center, origin)) for center in foot_centers)
+    bottom_faces = [
+        face for face in design["case_faces"][prefix + "Case"]
+        if face.get("plane_normal") is not None
+        and math.isclose(face["plane_normal"][2], -1, abs_tol=TOL, rel_tol=0)
+        and math.isclose(face["centroid"][2], origin[2], abs_tol=TOL, rel_tol=0)
+    ]
+    assert len(bottom_faces) == 4, (prefix, bottom_faces)
+    # Round only the sort key so tiny CAD noise cannot swap equal-X foot rows.
+    bottom_faces.sort(key=lambda face: tuple(round(v, 3) for v in face["centroid"]))
+    for face, center in zip(bottom_faces, foot_centers, strict=True):
+        assert face["exact"]
+        close(face["area"], 30 * 23, 0.01)
+        for actual, target in zip(face["plane_normal"], (0, 0, -1), strict=True):
+            close(actual, target)
+        for actual, target in zip(face["centroid"], center, strict=True):
+            close(actual, target)
+    underside_faces = [
+        face for face in design["case_faces"][prefix + "Case"]
+        if face.get("plane_normal") is not None
+        and math.isclose(face["plane_normal"][2], -1, abs_tol=TOL, rel_tol=0)
+        and math.isclose(face["centroid"][2], origin[2] + 15, abs_tol=TOL, rel_tol=0)
+    ]
+    assert len(underside_faces) == 1, (prefix, underside_faces)
+    underside = underside_faces[0]
+    assert underside["exact"]
+    underside_area = 400 * 300 - 4 * 30 * 23
+    close(underside["area"], underside_area, 0.01)
+    for axis in range(2):
+        center = (400 * 300 * origin[axis] - 30 * 23 * sum(
+            foot[axis] for foot in foot_centers
+        )) / underside_area
+        close(underside["centroid"][axis], center)
+    for actual, target in zip(underside["plane_normal"], (0, 0, -1), strict=True):
+        close(actual, target)
     volumes = {"Case": case_volume, "Lid": 1333648, "Handle": 77568,
                "Latch_1": 4560, "Latch_2": 4560, "Hinge_1": 2880, "Hinge_2": 2880}
     local_bounds = {
@@ -109,6 +173,9 @@ def check_cupboard(design):
         ("post_w", 24), ("post_d", 44), ("rail_h", 44), ("runner", 20),
         ("slide_drop", 12), ("low_h", 120), ("high_h", 75),
         ("caster_h", 73), ("pad_t", 18),
+        ("tool_runner_w", 8),
+        ("tool_foot_l", 30), ("tool_foot_w", 23), ("tool_foot_h", 15),
+        ("tool_foot_end", 20), ("tool_foot_front", 37), ("tool_foot_rear", 8),
     ):
         close(p[name], value)
 
@@ -162,30 +229,39 @@ def check_cupboard(design):
         z += height + gap + 8
 
     tool_parts, ledgers = [], []
+    bottom_contacts = set()
     tool_z = 135
     for i, height in enumerate(TOOL_HEIGHTS, 1):
         prefix = f"Tool_{i:02}_"
         check_toolbox(design, prefix, height, (tool_cx, 0, tool_z), rotated=True)
         case = b[prefix + "Case"]
-        for side, x, foot_x in (
-            ("Left", tool_cx - tool_bay / 2, tool_cx - 125),
-            ("Right", tool_cx + tool_bay / 2 - 20, tool_cx + 125),
+        for side, x, rail_width in (
+            ("Left", tool_cx - tool_bay / 2, p["tool_runner_w"]),
+            ("Right", tool_cx + tool_bay / 2 - 20, 20),
         ):
             ledger = b[f"Tool_ledger_{i:02}_{side}"]
             rail_half_depth = depth / 2 - (24 if i == 1 else 0)
-            box(ledger, (x, -rail_half_depth, tool_z - 20),
-                (x + 20, rail_half_depth, tool_z))
+            box(ledger, (x, -rail_half_depth, tool_z - 5),
+                (x + rail_width, rail_half_depth, tool_z + 15))
             timber_names.add(ledger["name"])
-            close(ledger["bbox"]["max"][2], case["bbox"]["min"][2])
-            # Modeled feet only: real foot geometry and printed bearing need verification.
-            bearing = min(x + 20, foot_x + 12) - max(x, foot_x - 12)
-            close(bearing, 137 - tool_bay / 2 + 20)
-            assert 3 - TOL <= bearing <= 5 + TOL, "toolbox foot lateral bearing"
-            for foot_y in (-175, 175):
-                supported_depth = min(rail_half_depth, foot_y + 12) - max(-rail_half_depth, foot_y - 12)
-                close(supported_depth, 24)
+            rail_low, rail_high = ledger["bbox"]["min"], ledger["bbox"]["max"]
+            close(rail_high[2], tool_z + 15)
+            bearing = overlap(case, ledger, 0)
+            if side == "Left":
+                close(rail_low[0], tool_cx - tool_bay / 2)
+                assert bearing >= 4 - TOL, "toolbox shell bearing overlap"
+                assert tool_cx - 142 - rail_high[0] >= 2 - TOL, "rear foot clearance"
+            else:
+                close(rail_high[0], tool_cx + tool_bay / 2)
+                assert bearing >= 16 - TOL, "toolbox shell bearing overlap"
+                assert rail_low[0] - (tool_cx + 113) >= 19 - TOL, "front foot clearance"
+            close(bearing, rail_width - (tool_bay - 300) / 2)
+            close(overlap(case, ledger, 1), min(400, 2 * rail_half_depth))
+            # Exact underside and pad faces above prove contact despite overlapping case bounds.
+            bottom_contacts.add((case["name"], ledger["name"]))
             if i > 1:
-                close(ledger["bbox"]["min"][2] - b[f"Tool_{i - 1:02}_Lid"]["bbox"]["max"][2], tool_gap)
+                close(ledger["bbox"]["min"][2] - b[f"Tool_{i - 1:02}_Lid"]["bbox"]["max"][2],
+                      tool_gap + 15)
             ledgers.append(ledger)
         tool_parts.extend(body for name, body in b.items() if name.startswith(prefix))
         tool_z += height + tool_gap + 20
@@ -195,7 +271,8 @@ def check_cupboard(design):
                             or name.startswith(("Runner_", "Tool_ledger_"))}
     for part in tool_parts:
         for other in frame + crates + runners + ledgers:
-            separate(part, other)
+            if (part["name"], other["name"]) not in bottom_contacts:
+                separate(part, other)
 
     for side, sx in (("Left", -1), ("Right", 1)):
         for face, sy in (("Front", -1), ("Rear", 1)):
@@ -206,14 +283,19 @@ def check_cupboard(design):
                     (cx + size / 2, cy + size / 2, high))
 
 
-def inspect_saved(path, walk):
-    commands = [{"command": "document.inspect", "params": {"measure": True}}]
-    for name, values in walk:
-        for value in values:
-            commands.extend([
-                {"command": "parameters.change", "params": {"name": name, "expression": f"{value} mm"}},
-                {"command": "document.inspect", "params": {"measure": True}},
-            ])
+def inspect_saved(path, walk, case_names):
+    commands, snapshots = [], []
+    steps = [None] + [(name, value) for name, values in walk for value in values]
+    for step in steps:
+        if step is not None:
+            name, value = step
+            commands.append({
+                "command": "parameters.change",
+                "params": {"name": name, "expression": f"{value} mm"},
+            })
+        snapshots.append(len(commands))
+        commands.append({"command": "document.inspect", "params": {"measure": True}})
+        commands.extend({"command": "model.faces", "params": {"body": name}} for name in case_names)
     with TemporaryDirectory(prefix="rolling-columns-check-") as directory:
         script = Path(directory) / "check.json"
         script.write_text(json.dumps({"commands": commands}))
@@ -223,21 +305,31 @@ def inspect_saved(path, walk):
         )
     results = json.loads(result.stdout)
     assert len(results) == len(commands)
-    return results[::2]
+    states = []
+    for index in snapshots:
+        state = results[index]
+        state["case_faces"] = {
+            name: results[index + 1 + offset]["faces"]
+            for offset, name in enumerate(case_names)
+        }
+        states.append(state)
+    return states
 
 
 def main():
     total = 0
     for filename, default in (("tb_4311.solidcraft", 120), ("tb_4316.solidcraft", 175)):
         heights = (120, 175, 120) + ((175,) if default == 175 else ())
-        states = inspect_saved(HERE.parent / "auer_toolbox_pro" / filename, (("tb_height", heights),))
+        states = inspect_saved(
+            HERE.parent / "auer_toolbox_pro" / filename, (("tb_height", heights),), ("tb_Case",),
+        )
         for state, height in zip(states, (default,) + heights, strict=True):
             check_toolbox(state, "tb_", height)
         total += len(states)
     states = inspect_saved(HERE / "rolling_cupboard_columns.solidcraft", (
         ("bay_w", (304, 308)), ("tool_bay_w", (304, 308)),
         ("frame_d", (440, 460, 448)), ("head_gap", (34, 29)), ("tool_gap", (26, 21)),
-    ))
+    ), tuple(f"Tool_{i:02}_Case" for i in range(1, 8)))
     defaults = {"bay_w": 308, "tool_bay_w": 308, "frame_d": 448, "head_gap": 29, "tool_gap": 21}
     for state in (states[0], states[-1]):
         p = {item["name"]: item["value"] for item in state["params"]}

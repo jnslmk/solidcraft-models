@@ -1,6 +1,6 @@
 # AUER Toolbox Pro — two smallest sizes
 
-**Checked 2026-10-29.** Scope: official AUER catalogue dimensions and visual references for independent editable layout models; no third-party CAD was consulted or traced. No physical sample was measured. Manufacturer-listed dimensions below are nominal published values, **not measurements made in this project or a fit guarantee**.
+**Catalogue research checked 2026-10-29; underside photo and wall-flush rail-stock follow-ups added 2026-11-12.** Original scope: official AUER catalogue dimensions and visual references for independent editable layout models; no third-party CAD was consulted or traced. No physical sample was measured during that original research. Manufacturer-listed dimensions below are nominal published values, **not measurements made in this project or a fit guarantee**. The later user photographs are separate, approximate ruler evidence, not manufacturer specifications or tolerances.
 
 ## Confirmed sizes and product codes
 
@@ -83,3 +83,102 @@ All accessed 2026-10-29:
 [handles]: https://www.auer-packaging.com/en/Optional-handles-for-Tool-boxes.html
 [video-animation]: https://www.auer-packaging.com/videos/products/tool_boxes.mp4
 [video-live]: https://www.auer-packaging.com/videos/products/tool_boxes_2.mp4
+
+## Underside support follow-up — 2026-11-12
+
+**No exact foot positions or bearing dimensions were established by the online search below.** Before the photo follow-up, the cupboard's 24 × 24 mm pads, centres at ±175 mm along the 400 mm direction and ±125 mm along the 300 mm direction, and 10 mm foot height were modelling assumptions. Its calculated 3 mm lateral rail overlap did not verify real-product support. **These assumptions are superseded by the six-photo interpretation below; retained here as dated research history.**
+
+### Sources checked
+
+- Rechecked the official [TB 4311 F4][small-f4] and [TB 4316 F4][tall-f4] pages: they publish exterior, inlet, usable interior and stacking dimensions, but no underside contact dimensions or coordinates. Their drawing links are for optional-handle drilling patterns, not the bottom interface.
+- The official [TB WH 43 wall/floor mount](https://www.auer-packaging.com/en/Toolbox-wall-mount/TB-WH-43.html) uses the toolbox interlocking system and is listed as 400 × 300 × 30 mm. Its page does not dimension the mating features. The mount's overall dimensions cannot locate the toolbox bearing surfaces.
+- [Base for AUER Toolbox Pro by philklaus](https://www.thingiverse.com/thing:2784978/files), published 2018-02-07, is a promising practical mating-interface reference. Its author describes a latching base for a 400 × 300 mm base plate and says the printed parts work without cleanup; instructions call for two left pieces, two mirrored right pieces and one centre piece. The accessible description provides no dimensioned contact coordinates, tolerances or explicit TB 4311/TB 4316 fit verification. Download geometry was not inspected: static HTML exposed no file URLs, and interactive access was unavailable because the browser relay extension was disconnected. A printed mating adapter is not itself a dimensioned load-bearing underside drawing.
+- Independent SketchUp listings for [TB 4311 F4](https://3dwarehouse.sketchup.com/model/5de83670-14ed-4288-98a6-1d21978012a3/AUER-Box-TB-4311-F4?hl=en) and [TB 4316 F5](https://3dwarehouse.sketchup.com/model/b2cb9f8b-f5c0-47a6-a44c-4976901b6766/AUER-Box-TB-4316-F5), by Adriano Bertarello, identify the nominal boxes but do not establish measured underside geometry or manufacturer provenance. Their model geometry was not inspected or used to change the design.
+
+### Consequence for the cupboard
+
+At the end of this online search, the CAD checks confirmed contact with the approximate model only. The missing inputs were the real lowest load-bearing surfaces' edge offsets, contact widths and lengths, heights relative to the underside ribs, and clearance for the bayonet projections during sliding. No model geometry was changed by that research. The subsequent photographs below provide additional evidence, but not a dimensioned manufacturer underside drawing or a load-bearing guarantee.
+
+## User ruler photographs — 2026-11-12
+
+Five user-supplied ruler photographs and a subsequent sixth whole-underside overview of a physical Toolbox Pro were read from `/home/jonas/Downloads/`. These local files are measurement provenance, not repository deliverables or manufacturer drawings:
+
+| Photograph | Visible measurement setup |
+|---|---|
+| `PXL_20261112_215037515.jpg` | Ruler perpendicular to the case's lower wall beside a protruding underside lug; height/profile view. |
+| `PXL_20261112_215056361.jpg` | Ruler extending from a lug toward the adjacent latch-side outer corner. |
+| `PXL_20261112_215104022.jpg` | Opposite-facing close view of the outer wall edge and lug toe with a ruler beside them. |
+| `PXL_20261112_215117702.jpg` | Ruler along the lower toe, showing its extent and stepped/sloping support profile. |
+| `PXL_20261112_215132863.jpg` | Wider underside/corner view with ruler spanning the ribbed base and projecting support features. |
+| `PXL_20261112_220724776.jpg` | Whole underside: long 400 mm axis runs across the image, front grip is at the bottom, and four projecting supports show different front/rear setbacks. Resolves the close-ups' axes and front/rear asymmetry, not precision dimensions. |
+
+Ruler readings are approximate: perspective, differing ruler/feature planes, rounded wall edges, partly obscured zero points and ambiguous edge datums limit interpretation. These images do not survey every support, prove symmetry, identify a manufacturer tolerance or establish interchangeability between product sizes. A range quoted from a photograph expresses reading ambiguity, **not an allowable manufacturing tolerance**. Preserve that distinction when transferring rounded values into the native models; those exact CAD numbers remain layout approximations. Loaded bearing, sliding/bayonet clearance and structural capacity still require physical checks.
+
+### Conservative ruler readings
+
+| Photograph | Approximate observation | Datum / interpretation limit |
+|---|---|---|
+| `PXL_20261112_215037515.jpg` | Lug projects about **15 mm below the shell underside**; photographic reading uncertainty roughly **±3 mm**. | Ruler zero is slightly below the apparent shell underside, so this is not an exact foot-height measurement. |
+| `PXL_20261112_215056361.jpg` | Adjacent exterior corner is about **37 mm from the support edge at ruler zero**. | This is an edge-to-corner observation, **not a support centreline**. The underside slopes; the lowest bearing edge is farther inward. |
+| `PXL_20261112_215104022.jpg` | Toe extremity appears about **8–9 mm inward from the adjacent case corner**. | Local projected edge offset only; it does not locate a support on either nominal case axis. |
+| `PXL_20261112_215117702.jpg` | Projected toe length is about **23 mm**, with roughly **±2–3 mm** photographic reading uncertainty. | The stepped/sloping profile is not a rectangular contact pad; projected length is not proof that its whole area bears. |
+| `PXL_20261112_215132863.jpg` | Bearing lip appears roughly **23–48 mm from the nearby exterior corner**, a projected span of about **25 mm**. | Sloping upper geometry reaches closer to **20 mm** from that corner; that upper boundary must not be substituted for the lowest bearing edge. |
+
+**Initial five-photo interpretation (2026-11-12, before the overview; superseded):** the uncertainty figures describe photographic interpretation only, not manufacturer tolerances. Without a whole-underside view, the local edges could not yet be assigned to nominal axes or converted into global centres. No native geometry changes or model validation were performed during that initial research step.
+
+### Six-photo bearing-envelope interpretation — 2026-11-12
+
+The sixth overview resolves the orientation: the front grip identifies the front long face, with the closer support row farther inward than the rear row. In native unrotated coordinates, X is the **400 mm length**, Y the **300 mm depth**, and front is **Y−**. Combining the overview with the ruler close-ups gives the following rounded **photo-derived layout estimates**, with roughly **2–3 mm reading uncertainty**, not manufacturer tolerances:
+
+| Bearing-envelope input | Adopted nominal |
+|---|---:|
+| Four pads: length along X × width along Y × height | 30 × 23 × 15 mm |
+| Setback from each 400 mm-axis end | 20 mm |
+| Setback from front / rear 300 mm-axis edges | 37 / 8 mm |
+| X spans (both rows) | [−180, −150] and [150, 180] mm |
+| Front / rear Y spans | [−113, −90] / [119, 142] mm |
+| Centres | X=±165 mm; front Y=−101.5 mm, rear Y=130.5 mm |
+
+These rectangles are approximate bearing envelopes, **not exact moulded hooks, cavities, bayonet profiles or rib/contact-area replicas**. In particular, the adopted 30 mm length is an envelope interpretation, not a precision reading of the close-up's roughly 25 mm visible lip. The overview resolves axes/asymmetry but does not remove perspective or datum uncertainty. Applying common geometry to TB 4311 and TB 4316 is an explicit assumption: the photographed sample's exact variant is not established, and neither interchangeability nor identical underside geometry across both heights has been measured. The fixed CAD nominals remain adjustable after remeasurement; no functional parameter ranges are established.
+
+The native model revision preserves the 23 mm floor elevation, 20 mm lid thickness and 120/175 mm exterior heights, raises the shell bottom from 10 to 15 mm and retains 1 mm foot-to-shell join overlap. Body and geometric-feature counts remain **7/22 per standalone** and **141/310 for the cupboard**.
+
+**Earlier inboard foot-bearing revision — 2026-11-12, superseded by the wall-flush shell-bottom revision below:** in the cupboard's +90° Z rotation, pad centres become Y=±165 mm, with front pads at X=`tool_cx + 101.5` and rear pads at X=`tool_cx − 130.5`. That earlier revision moved all 14 existing 20 × 20 mm longitudinal rails under these rows without changing height or length. Their relative X spans were **[−140.5, −120.5]** (left/rear) and **[91.5, 111.5]** (right/front), giving modeled **20 × 30 mm bearing per foot**, with only **1.5 mm pad margin per lateral edge**. This was modeled contact, not verified real bearing.
+
+Those superseded rails sat inboard: left/right gaps to the bay walls were **13.5/42.5 mm at 308 mm bay width**, or **11.5/40.5 mm at 304 mm**. That layout required offset mounting, spacers or brackets; none were designed. It established no attachment, structural capacity, load rating or loaded sliding/bayonet clearance. These are dated history, not the current construction specification.
+
+### Historical implementation verification — 2026-11-12, before wall-flush shell-bottom rails
+
+**The following checks and exports predate the latest rail change below; they do not verify its geometry or current exports.**
+
+The three native models were updated in place and saved. SolidCraft CLI **0.40.1** then reloaded the saved files: the updated cupboard checker passed **9 standalone toolbox states and 12 cupboard states**, exercising the documented height, bay-width, depth and gap settings and restoring defaults. Actual four-foot bottom-face centroids and 690 mm² areas, independent case volumes/centres of mass, rail contact and clean timelines matched the adopted layout envelopes. The cupboard's total volume changed by the predicted **−4,071,480 mm³**, with body/feature counts unchanged.
+
+There were zero solid interferences among the cupboard's **109 functional bodies**, with all **192 candidate pairs** checked. Isometric/front cupboard and isometric/underside toolbox views were inspected. The assembly, timber-only and two standalone STL files were regenerated; export envelopes agree with saved geometry within **0.001 mm** (maximum observed error below **0.000245 mm**). Finest tessellation was used for the assembly's curved caster envelope. These results do not resolve the photographic uncertainty or establish real bearing contact, a mounting design, loaded sliding clearance or structural capacity.
+
+## Wall-flush shell-bottom support and stock — 2026-11-12
+
+The latest cupboard-only revision replaces the inboard foot-bearing arrangement with **14 attached-side-layout rails bearing on the shell bottoms, not the feet**. Standalone sources, all seven case poses, frame dimensions, stack spacing parameters and their documented ranges remain unchanged: both bay widths **304–308 mm**, frame depth **440–460 mm**, `head_gap` **29–34 mm**, and `tool_gap` **21–26 mm**. The cupboard retains **141 bodies / 310 geometric features**.
+
+For each case, the left rail starts at X=`tool_cx − tool_bay_w/2`, width **8 mm** (fixed new `tool_runner_w`); the right starts at X=`tool_cx + tool_bay_w/2 − 20`, width **20 mm**. Both are **20 mm high**, with tops at `tool_bottom + tool_foot_h` (**+15 mm**) and bottoms at `tool_bottom − 5`. Feet stay at `tool_bottom`. The next rail underside is therefore `tool_gap + 15` above the preceding closed case top (**36 mm** by default), without moving any case. The lowest pair remains `frame_d − 48` long (**400 mm** default); the other twelve remain `frame_d` (**448 mm** default).
+
+At the default 308 mm bay width, nominal shell-bottom bearing widths are **4 mm left / 16 mm right**, increasing to **6 / 18 mm** at 304 mm. Strict lateral foot-to-rail gaps are **4 / 21 mm** at defaults and **2 / 19 mm** at minimum width: **no foot contact**. The intended bearing face is the modeled shell bottom at `tool_bottom + 15`, not a foot bottom or bounding-box face. Rails are flush to the bay walls, meeting divider/outboard front/rear post faces and, for the lowest pair, bottom-ring faces. The former floating offset-mount requirement is removed; **fasteners, joints and structural load capacity are not engineered or modeled**.
+
+The **4 mm default left bearing is small compared with the photographs' 2–3 mm uncertainty**. Inspect and measure actual shell-bottom contact and ribs, sliding/bayonet clearance and loaded behavior before construction. This layout is **not construction or load approval**, nor proof that the real underside provides the modeled continuous bearing surface.
+
+### Selected stock and rejected alternatives
+
+Primary HORNBACH product listings checked for this revision; prices exclude hardware and shipping and may change:
+
+| Use | Primary listing | Listing / selection |
+|---|---|---|
+| Selected left rails | [Planed beech 8 × 20 × 1000 mm, article 12712059](https://www.hornbach.de/p/holzleiste-buche-gehobelt-8-x-20-x-1000-mm/12712059/) | **€7.50 per 1 m**, sold by **Woodsellers through the online marketplace**, **not HORNBACH store stock**. Orient 8 mm across the bay, 20 mm vertically. |
+| Selected right rails | [KONSTA raw pine 20 × 20 × 2000 mm, article 5485724](https://www.hornbach.de/p/konsta-quadratstab-kiefer-roh-2000-x-20-x-20-mm/5485724/) | **€5.35 per 2 m**, sold by HORNBACH; retain the existing right section. |
+| Not selected | [Beech 8 × 8 × 950 mm, article 7845586](https://www.hornbach.de/p/quadratstab-buche-roh-950-x-8-x-8-mm/7845586/) | **€1.95**, cheaper but less vertical stiffness than the selected 20 mm-high section. No load approval is inferred for either. |
+
+A 10 × 20 mm oak alternative was not selected: maintaining foot clearance would require a minimum toolbox bay width of **306 mm**, conflicting with retention of the full **304–308 mm** range.
+
+At default depth, each side needs **6 × 448 mm + 1 × 400 mm = 3088 mm** of finished rails. Buy **four 1000 mm left lengths (€30.00)**: three yield two 448 mm pieces each and the fourth yields the 400 mm piece. Buy **two 2000 mm right lengths (€10.70)**: one yields four 448 mm pieces, the other two 448 mm plus one 400 mm piece. These cuts allow **3 mm kerf and up to 20 mm total end trim per purchased length**. Total **€40.70 is toolbox rails only**, not whole-cupboard timber, hardware or shipping. Stock choice and face contact do not establish a fastening design or safe load.
+
+### Latest revision verification
+
+After saving the connected desktop design, the read-only saved-native checker passed **9 standalone states and 12 cupboard states** on SolidCraft CLI **0.40.1**. It verified actual shell underside faces, side-flush rail placement, shell-bottom bearing, foot clearance and documented parameter endpoints. All 14 rails meet both corresponding front/rear post faces; exact checking found **zero interferences among 109 functional bodies**, with all **222 candidate pairs** checked. The rail-only volume reduction matched **741,120 mm³**, with unchanged body/feature counts. Front and isometric views were inspected; assembly and timber-only STL envelopes match the saved geometry within **0.001 mm**. The saved revised cupboard remains open in the desktop. These are CAD checks, not physical fit, fastener or load approval.

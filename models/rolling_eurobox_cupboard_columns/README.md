@@ -9,7 +9,7 @@ Front is **Y−**, Z is up, and the floor is Z=0. All containers have their **40
 - Default timber frame: **688 mm wide × 448 mm deep**, **1479 mm total height**. Frame width is `bay_w + tool_bay_w + 72`; exterior straps and caster motion are not included in this timber-frame width.
 - **Left:** the original ten crates, bottom-to-top **four 120 mm and six 75 mm** boxes, retained on their original pairs of 20 × 20 mm runners.
 - **Right:** seven closed Toolbox Pro cases, bottom-to-top **175, 120, 175, 120, 175, 120, 120 mm**: three TB 4316 and four TB 4311. See [the independent toolbox references](../auer_toolbox_pro/README.md) for published dimensions and approximation limits.
-- Each toolbox rests directly on two **20 × 20 mm rails**, with no rectangular plywood panels above them. The lowest pair is `frame_d − 48` long (**400 mm** by default), fitting between the bottom front/rear frame rails; the other twelve rails are `frame_d` long (**448 mm**). The 14 existing `Tool_ledger_XX_Left/Right` bodies retain their names. Each rail top meets the modeled case feet at `tool_bottom`; its underside is 20 mm lower.
+- Each toolbox rests on its **shell bottom, not its feet**, on two wall-flush longitudinal rails: **8 × 20 mm left** and **20 × 20 mm right**. The lowest pair is `frame_d − 48` long (**400 mm** by default), fitting between the bottom front/rear frame rails; the other twelve rails are `frame_d` long (**448 mm**). The 14 existing `Tool_ledger_XX_Left/Right` bodies retain their names. Rail tops meet the modeled shell bottom at `tool_bottom + tool_foot_h` (**15 mm** above the foot bottoms); rail undersides are at `tool_bottom − 5`.
 - Six posts form two bays, with top/bottom rings and middle rails. The four original caster assemblies are relocated to the frame; the original side and rear X straps follow its width. Their simplified geometry is retained, not structurally redesigned.
 - Default X centres are **−166 mm** for the left column and **166 mm** for the toolboxes; the divider and toolbox Y centre are **0 mm**. Centres follow `crate_cx = −(tool_bay_w + 24)/2` and `tool_cx = (bay_w + 24)/2`.
 
@@ -23,7 +23,8 @@ Dimensions are in millimetres. Purchased container sizes and section sizes are f
 | `tool_bay_w` | 308 | 304–308; clear toolbox-bay width |
 | `frame_d` | 448 | 440–460; frame depth |
 | `head_gap` | 29 | 29–34; left-column handling gap |
-| `tool_gap` | 21 | 21–26; case top to next rail underside |
+| `tool_gap` | 21 | 21–26; case top to next rail underside minus the fixed 15 mm foot height |
+| `tool_runner_w` | 8 | Fixed left-toolbox-rail width; not a fit knob |
 
 At default widths, nominal container-to-post clearance is **4 mm per side** in each bay; at minimum widths it is **2 mm per side**. This is envelope clearance, not a physical-fit guarantee. `head_gap` also raises the top ring with the left crate stack, reaching **1529 mm overall height** at 34 mm; `tool_gap` changes only the right stack. Within the documented ranges, the smallest final toolbox-to-top-ring clearance is **19 mm** (`head_gap=29`, `tool_gap=26`).
 
@@ -33,17 +34,33 @@ For toolbox index `i = 0…6`, counted from the bottom:
 tool_bottom(i) = 135 + sum(previous toolbox heights) + i × (tool_gap + 20)
 ```
 
-At defaults, the last case top is **Z=1386 mm**, below the top rail underside at **Z=1435 mm**, leaving **49 mm**. Each case top is **21 mm** below the next support rail underside.
+At defaults, the last case top is **Z=1386 mm**, below the top rail underside at **Z=1435 mm**, leaving **49 mm**. Case poses and the stack formula are unchanged. Each case top is now **36 mm** below the next support rail underside (`tool_gap + 15`), because the rails have moved up to the shell bottoms while the foot bottoms remain at `tool_bottom`.
 
-The rotated modeled feet have centres **X=±125 mm, Y=±175 mm** relative to the case centre, and 24 × 24 mm contact patches at `tool_bottom`. Rails span Y=±`frame_d/2`, except the lowest pair is inset 24 mm at each end to clear the bottom frame. Their X extents are `tool_cx − tool_bay_w/2` to 20 mm inward and `tool_cx + tool_bay_w/2 − 20` to the right bay edge. The feet's outer X edges at ±137 mm give **3 mm lateral bearing overlap** at a 308 mm bay or **5 mm** at 304 mm; the full 24 mm foot depth is supported in the model. These small overlaps rely on approximate foot geometry, not measured product bearing surfaces.
+All 14 rails are flush to their bay walls: left X starts at `tool_cx − tool_bay_w/2`, with width **8 mm**; right X starts at `tool_cx + tool_bay_w/2 − 20`, with width **20 mm**. Both are **20 mm high**. Their nominal shell-bottom bearing widths are **4 mm left / 16 mm right** at the default 308 mm bay, increasing to **6 / 18 mm** at 304 mm. The modeled feet have strict lateral gaps to the rails of **4 mm left / 21 mm right** at defaults and **2 / 19 mm** at minimum bay width: there is **no foot contact**. Rails span Y=±`frame_d/2`, except the lowest pair's 24 mm end insets.
+
+The global `tool_foot_l/w/h/end/front/rear` values are **30/23/15/20/37/8 mm**; each `Tool_XX_foot_h` references the global height. These are fixed photo-derived nominals, adjustable after remeasurement, not validated functional ranges. Approximate **2–3 mm photographic uncertainty** is not a manufacturer's tolerance. Common foot geometry across both height variants remains an assumption unless the photographed sample's product identity and both variants are confirmed; see [photo provenance](../../docs/auer-toolbox-pro-research.md#user-ruler-photographs--2026-11-12).
 
 **Cases must slide out closed before their lids are opened.** No in-cupboard lid-open or raised-handle clearance is provided. Side-facing latches and grips may require withdrawing the case for access. The full individual closed heights, not reduced coupled-stack heights, determine the rail spacing.
 
 ## Construction limitations
 
-The toolbox shells, feet, bayonet features, hinges and catches are visual approximations, not measured bearing or mechanism geometry. Measure the actual boxes, foot contact, tolerances and loaded sliding behaviour before cutting timber; modeled overlap is **not a product bearing guarantee**, and printed-reference bearing strength is unverified. Rail fasteners, timber joints and support/load capacity have not been engineered. No load rating is assigned to the rails or cupboard.
+The toolbox feet are approximate photo-derived envelopes, not replicas of the moulded bayonet hooks, cavities or ribs; the remaining shell, hinge and catch details are visual approximations. The rails target the **actual modeled shell-bottom face at `tool_bottom + 15`**, not its foot bottoms or a bounding-box proxy. The **4 mm default left bearing** is small relative to the photographs' **2–3 mm reading uncertainty**: check actual underside contact, ribs and loaded sliding/bayonet clearance on the real boxes before cutting timber. This is not a product bearing guarantee, construction approval or load approval.
+
+The rails meet the divider and outboard front/rear post faces; the lowest pair also meets the bottom-ring faces. **No floating offset mounts, spacers or brackets are required by this layout.** Contact with frame faces is not an engineered attachment: fasteners, timber joints and support/load capacity are not designed or modeled, and no structural capacity or load rating is promised.
 
 The original caster, bracing and anti-tip limitations remain: caster product ratings do not establish a cupboard rating; strap anchorage/tensioning, timber joints and mounting hardware are not designed. Relocating the original casters and widening the bracing is not a stability calculation. A tall rolling cupboard can tip when loaded cases are withdrawn; brakes and drawn X straps are not an anti-tip system. No safe extension, loaded braking performance or structural capacity is established. **This model is not construction approval.** Refer to the [original model documentation](../rolling_eurobox_cupboard/README.md) for retained stock, caster sources and component assumptions; its single-column timber procurement quantities do not apply to this wider derivative.
+
+## Toolbox rail stock
+
+At the default 448 mm frame depth, each side needs **six 448 mm pieces and one 400 mm piece**. These quantities and prices cover **only the 14 toolbox rails**, not the whole cupboard, hardware or shipping:
+
+| Side | Selected stock | Purchase | Cost |
+|---|---|---|---:|
+| Left | [8 × 20 × 1000 mm planed beech, article 12712059](https://www.hornbach.de/p/holzleiste-buche-gehobelt-8-x-20-x-1000-mm/12712059/) | 4 × 1 m at €7.50; **Woodsellers online marketplace**, not HORNBACH store stock | €30.00 |
+| Right | [20 × 20 × 2000 mm KONSTA pine, article 5485724](https://www.hornbach.de/p/konsta-quadratstab-kiefer-roh-2000-x-20-x-20-mm/5485724/) | 2 × 2 m at €5.35; sold by HORNBACH | €10.70 |
+| **Total** | | | **€40.70** |
+
+For the left stock, cut two 448 mm pieces from each of three lengths and the 400 mm piece from the fourth; **3 mm kerf and up to 20 mm total end trim per length** fit. The two right lengths can supply four 448 mm pieces and then two 448 mm plus one 400 mm piece with the same allowances. The cheaper 8 × 8 mm beech option was not selected because of its smaller vertical section; 10 × 20 mm oak would restrict the bay to at least 306 mm and was not selected. See [stock research and limitations](../../docs/auer-toolbox-pro-research.md#wall-flush-shell-bottom-support-and-stock--2026-11-12).
 
 ## Checks and exports
 
@@ -52,6 +69,14 @@ The original caster, bracing and anti-tip limitations remain: caster product rat
 ```sh
 timeout --signal=TERM --kill-after=10s 15m flock -w 60 "${XDG_RUNTIME_DIR:-/tmp}/omp-heavy-verification-${UID}.lock" uv run --no-project models/rolling_eurobox_cupboard_columns/check.py
 ```
+
+**Current shell-bottom rail revision verified, 2026-11-12, SolidCraft CLI 0.40.1:** the saved-native checker passed **9 standalone states and 12 cupboard states**, checking the actual shell underside faces, side-flush rails, bottom bearing, foot clearance and documented parameter endpoints. All 14 rails meet both corresponding front/rear post faces. Exact interference checking found **zero overlaps among 109 functional bodies**, with all **222 candidate pairs** checked. The expected rail-only volume reduction was **741,120 mm³**; body/feature counts are unchanged. Front/isometric views were inspected in the connected desktop. The updated design was saved and left open; assembly and timber-only STLs were regenerated and their envelopes match within **0.001 mm**. Physical bearing and fastener/load capacity remain unverified.
+
+**Historical verification: the following 2026-11-12 results predate the latest wall-flush, shell-bottom-bearing rail revision and do not verify it.** With SolidCraft CLI 0.40.1, after saving and reloading all three native designs, `check.py` passed **9 standalone toolbox states and 12 cupboard states**, including the documented parameter endpoints and restoration to defaults. It checked actual bottom-face areas and asymmetric centres, independent case volumes/centres of mass, the then-current foot-bearing rail contact, clearances and clean timelines. The cupboard remained **141 bodies / 310 features**, and each standalone **7 / 22**.
+
+In that historical revision, all **109 functional bodies** had zero solid interferences; all **192 candidate pairs** were checked. Isometric/front cupboard and isometric/underside toolbox views were inspected. All four STL files were regenerated; their envelopes agreed with that saved geometry within **0.001 mm** (maximum observed error **0.000245 mm**, using `finest` tessellation for the curved assembly). These results do not verify the latest rail geometry or current exports, physical bearing, attachments or structural safety.
+
+**The older results below also predate the 2026-11-12 underside-photo and latest shell-bottom rail revisions.**
 
 Verified on 2026-10-29 with SolidCraft CLI 0.26.1: the saved-native checker passed **9 standalone toolbox states and 12 cupboard states**, exercising the documented parameter endpoints and returning to defaults. All seven toolbox orientations, independent body volumes, direct rail contacts, modeled foot bearing and clean timelines matched expectations. The **109 functional bodies** (50 timber parts, 10 crates and 49 toolbox parts) had zero solid interferences; all 222 candidate pairs were checked. Isometric and front views of the revised desktop design were inspected. Assembly and timber-only STL exports were regenerated and their envelopes match the saved geometry within **0.001 mm**. Native geometry checks cannot establish physical fit or structural safety.
 
