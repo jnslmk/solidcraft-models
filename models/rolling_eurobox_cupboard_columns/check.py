@@ -8,8 +8,8 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 TOL = 0.00001
-TOOL_HEIGHTS = (175, 120, 175, 120, 175, 120, 120)
-CRATE_HEIGHTS = (120,) * 4 + (75,) * 6
+TOOL_HEIGHTS = (175,) * 3 + (120,) * 5
+CRATE_HEIGHTS = (120,) * 4 + (75,) * 7
 
 
 def close(actual, expected, tolerance=TOL):
@@ -156,20 +156,20 @@ def check_cupboard(design):
     clean(design)
     b = {item["name"]: item for item in design["bodies"]}
     p = {item["name"]: item["value"] for item in design["params"]}
-    assert len(b) == 141
+    assert len(b) == 153
     assert "shelf_t" not in p
     assert not any(name.startswith("Tool_shelf_") for name in b), "plywood shelves remain"
     bay, tool_bay, depth = p["bay_w"], p["tool_bay_w"], p["frame_d"]
     gap, tool_gap = p["head_gap"], p["tool_gap"]
     assert 304 <= bay <= 308 and 304 <= tool_bay <= 308 and 440 <= depth <= 460
-    assert 29 <= gap <= 34 and 21 <= tool_gap <= 26
+    assert 18 <= gap <= 19 and 3 <= tool_gap <= 4
     width = bay + tool_bay + 72
     crate_cx, tool_cx, divider = -(tool_bay + 24) / 2, (bay + 24) / 2, (bay - tool_bay) / 2
-    top = 143 + 4 * (128 + gap) + 5 * (83 + gap) + 75 + gap
+    top = 1435
     for name, value in (
         ("frame_w", width), ("crate_cx", crate_cx), ("tool_cx", tool_cx),
         ("divider_x", divider), ("top_z", top), ("overall_h", top + 44),
-        ("post_h", top - 135), ("base_z", 91), ("first_z", 143),
+        ("frame_post_h", 1300), ("post_h", 1300), ("base_z", 91), ("first_z", 143),
         ("post_w", 24), ("post_d", 44), ("rail_h", 44), ("runner", 20),
         ("slide_drop", 12), ("low_h", 120), ("high_h", 75),
         ("caster_h", 73), ("pad_t", 18),
@@ -218,8 +218,12 @@ def check_cupboard(design):
         close(opening, bay - 40)
         assert (opening - 260) / 2 >= 2 - TOL, "crate foot clearance"
         assert (280 - opening) / 2 >= 6 - TOL, "crate bearing overlap"
-        next_bottom = b[f"Runner_{i + 1:02}_Left"]["bbox"]["min"][2] if i < 10 else top
-        close(next_bottom - (z + height), gap)
+        if i < len(CRATE_HEIGHTS):
+            next_bottom = b[f"Runner_{i + 1:02}_Left"]["bbox"]["min"][2]
+            close(next_bottom - (z + height), gap)
+        else:
+            close(z + height, 1408 + (len(CRATE_HEIGHTS) - 1) * (gap - 18))
+            close(top - (z + height), 27 - (len(CRATE_HEIGHTS) - 1) * (gap - 18))
         for member in frame:
             separate(crate, member)
         if crates:
@@ -265,8 +269,12 @@ def check_cupboard(design):
             ledgers.append(ledger)
         tool_parts.extend(body for name, body in b.items() if name.startswith(prefix))
         tool_z += height + tool_gap + 20
-    assert b["Tool_07_Lid"]["bbox"]["max"][2] < top - TOL
-    assert len(timber_names) == 50
+    last_tool_top = b[f"Tool_{len(TOOL_HEIGHTS):02}_Lid"]["bbox"]["max"][2]
+    close(last_tool_top, 1421 + (len(TOOL_HEIGHTS) - 1) * (tool_gap - 3))
+    close(top - last_tool_top, 14 - (len(TOOL_HEIGHTS) - 1) * (tool_gap - 3))
+    assert len(crates) == 11 and len(runners) == 22
+    assert len(tool_parts) == 56 and len(ledgers) == 16
+    assert len(timber_names) == 54
     assert timber_names == {name for name in b if name.endswith(("_rail", "_post"))
                             or name.startswith(("Runner_", "Tool_ledger_"))}
     for part in tool_parts:
@@ -328,9 +336,9 @@ def main():
         total += len(states)
     states = inspect_saved(HERE / "rolling_cupboard_columns.solidcraft", (
         ("bay_w", (304, 308)), ("tool_bay_w", (304, 308)),
-        ("frame_d", (440, 460, 448)), ("head_gap", (34, 29)), ("tool_gap", (26, 21)),
-    ), tuple(f"Tool_{i:02}_Case" for i in range(1, 8)))
-    defaults = {"bay_w": 308, "tool_bay_w": 308, "frame_d": 448, "head_gap": 29, "tool_gap": 21}
+        ("frame_d", (440, 460, 448)), ("head_gap", (19, 18)), ("tool_gap", (4, 3)),
+    ), tuple(f"Tool_{i:02}_Case" for i in range(1, len(TOOL_HEIGHTS) + 1)))
+    defaults = {"bay_w": 308, "tool_bay_w": 308, "frame_d": 448, "head_gap": 18, "tool_gap": 3}
     for state in (states[0], states[-1]):
         p = {item["name"]: item["value"] for item in state["params"]}
         for name, value in defaults.items():
@@ -338,7 +346,7 @@ def main():
     for state in states:
         check_cupboard(state)
     print(f"PASS saved native models: {total} toolbox states, {len(states)} cupboard states; "
-          "7 toolboxes, 10 crates, 50 timber parts, support clearances and clean timelines")
+          "8 toolboxes, 11 crates, 54 timber parts, fixed frame, support clearances and clean timelines")
 
 
 if __name__ == "__main__":
