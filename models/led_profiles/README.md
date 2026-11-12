@@ -8,6 +8,9 @@ print/exchange exports belong in `exports/led_profiles/`.
 - `endcap.solidcraft`: standard endcap with a relieved flange and open-channel plug.
 - `endcap_wired.solidcraft`: longer flange providing cable-turning room between
   the gland and the tube's wiring cavity.
+- `endcap_native_unfinished.solidcraft`: repaired, fully procedural standard
+  endcap for SolidCraft **0.40.1 / SMLib**. The historical filename is retained;
+  see the native rebuild status below before choosing it for printing.
 
 The source code and freshly generated reference solids take precedence over
 older comments or tables in the sibling repository. In particular, the plug
@@ -34,6 +37,37 @@ dimensions are fixed references, not independent shape-changing parameters.
 Changing gland size/clearance, screw layout, strap dimensions or plug wall
 requires reworking the matching precision geometry, not changing a reference
 number in the table. The original build123d sliders are not all reproduced.
+
+### Native rebuild status — SolidCraft 0.40.1
+
+The standard native model now rebuilds without whole-body thread faceting.
+Its obsolete thread-face reference was reselected on the original bore, and
+the seven screw-breakout seams now have native **R0.1 mm** fillets driven by
+`screw_seam_radius`. All other driving geometry and fixed interfaces were
+preserved. The independent source uses R0.2 mm at these seams; this native
+rebuild is not an exact replacement for that source.
+
+The repaired persisted document was reopened successfully: one closed shell,
+14 fully constrained sketches, and no timeline errors or warnings. The
+`plug_depth = 16 → 8 → 30 → 16 mm` walk passed with bounds
+26.1 × 30.5 × (15.85 + `plug_depth`) mm. The saved default is 16 mm.
+Cylindrical faces remain cylindrical, including the Ø2.65 mm screw clearances
+on axes (±11, −0.55) and Ø4.85 mm access bores. Isometric, top and underside
+views were inspected.
+
+Native default volume is **7229.994166 mm³**, versus the independent source's
+7209.672471 mm³: a **20.321695 mm³ (0.282%)** difference. Exact source
+equivalence and physical fit remain unestablished. The precision hybrid
+`endcap.solidcraft` and its exports remain unchanged; the wired native variant
+has not been regenerated.
+
+The separate direct export `exports/led_profiles/endcap_native.stl` has
+23,794 triangles and one connected, closed, outward-oriented edge- and
+vertex-manifold shell, without mesh healing. Its mesh volume is
+7230.127012 mm³. SolidCraft 0.40.1's direct STL passed for this native model;
+the older hybrid export guidance below remains separate. The retained
+`check.py` checks the precision hybrids, not this native rebuild.
+
 
 ## Fixed mating geometry
 
@@ -120,7 +154,7 @@ heavy-verification lock and a finite process-group expiry.
 
 ## Re-exporting after an edit
 
-**Do not use SolidCraft 0.21.0's direct STL for these parts:** its tessellation
+**Do not use SolidCraft 0.21.0's direct STL for the precision hybrids:** its tessellation
 leaves microscopic thread-face seam defects. Export STEP from the saved native
 document, then use the topology-aware OCCT tessellator below. This exporter
 defines no geometry and rejects a nonmanifold result rather than repairing it.
