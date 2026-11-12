@@ -53,6 +53,8 @@ The original caster, bracing and anti-tip limitations remain: caster product rat
 
 ## Toolbox rail stock
 
+For product quantities, links and prices, see the [Hornbach shopping list](BOM.md).
+
 At the default 448 mm frame depth, each side needs **seven 448 mm pieces and one 400 mm piece = 3536 mm**. These quantities cover **only the 16 toolbox rails**, not the whole cupboard, hardware or shipping. Prices are the **2026-11-12** listing observations, not a fresh price check. The additional pair of crate runners is **not included** in this rail cost:
 
 | Side | Selected stock | Purchase | Cost |
