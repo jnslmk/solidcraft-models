@@ -66,6 +66,8 @@ Under `exports/rolling_eurobox_cupboard_columns/`:
 - `runner_spacing_A4.pdf`: one-page runner layout for the workshop.
 - Five current SVG sheets, plus assembly and `timber_only` STL exports.
 
+Side views show the full ring depth: 24 mm front rail + 400 mm side rail + 24 mm rear rail.
+
 Print PDFs at 100%; written dimensions govern. Regenerate the documents with:
 
 ```sh

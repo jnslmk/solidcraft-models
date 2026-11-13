@@ -58,7 +58,9 @@ class NativeViews:
             "plan": ([n for n in parts if n.startswith("Bottom_") or n.endswith("_post")], 0, math.pi/2),
             "frame": ([n for n in parts if n.endswith(("_rail", "_post", "_caster_pad"))], 0, 0),
             "side": ([n for n in parts if (n.startswith("Right_") and n.endswith("_post"))
-                      or n in ("Bottom_Right_rail", "Top_Right_rail")], -math.pi/2, 0),
+                      or n in ("Bottom_Right_rail", "Top_Right_rail",
+                               "Bottom_Front_rail", "Bottom_Rear_rail",
+                               "Top_Front_rail", "Top_Rear_rail")], -math.pi/2, 0),
             "runners": (list(parts), 0, 0),
             "crate_section": (["Left_Front_post", "Middle_Front_post", "Runner_02_Left", "Runner_02_Right"], 0, 0),
             "tool_section": (["Middle_Front_post", "Right_Front_post", "Tool_ledger_02_Left", "Tool_ledger_02_Right"], 0, 0),
@@ -100,6 +102,13 @@ class NativeViews:
                       max(p[0] for p in points), max(p[1] for p in points))
             if any(abs(a-b) > 0.01 for a,b in zip(actual, expected)):
                 raise ValueError(f"Native {key} extent/orientation mismatch: {actual} != {expected}")
+        for z in (113,1457):
+            crossings = [a[0]+(z-a[1])*(b[0]-a[0])/(b[1]-a[1])
+                         for a,b in self.segments["side"]
+                         if min(a[1],b[1]) < z < max(a[1],b[1])]
+            if (not crossings or abs(min(crossings)+224) > 0.01
+                    or abs(max(crossings)-224) > 0.01):
+                raise ValueError(f"Native side ring is incomplete at Z={z}: {crossings}")
         (output / "provenance.json").write_text(json.dumps({
             "source": str(source.resolve()), "commands": commands,
             "cli_version": subprocess.run(["solidcraft-cli", "--version"], capture_output=True,
