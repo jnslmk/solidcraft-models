@@ -403,10 +403,22 @@ def main():
     dim(d,q((-344,0,0)),q((-344,0,1479)),"1479",22)
     dim(d,q((344,0,135)),q((344,0,1435)),"1300 post",-22)
     dim(d,q((-344,0,1479)),q((344,0,1479)),"688",22)
-    # Draw side components directly to avoid duplicate overlapped rear/front faces.
-    for n,(lo,size) in parts.items():
-        if n.startswith("Right_") and n.endswith("_post") or n in ("Bottom_Right_rail","Top_Right_rail"):
-            rectangle(d,385+lo[1]*0.29,28+lo[2]*0.29,size[1]*0.29,size[2]*0.29)
+    side_parts = {n:part for n,part in parts.items()
+                  if (n.startswith("Right_") and n.endswith("_post"))
+                  or n in ("Bottom_Right_rail","Top_Right_rail",
+                           "Bottom_Front_rail","Bottom_Rear_rail",
+                           "Top_Front_rail","Top_Rear_rail")}
+    for lo,size in side_parts.values():
+        rectangle(d,385+lo[1]*0.29,28+lo[2]*0.29,size[1]*0.29,size[2]*0.29)
+    # Both rings must cover the full depth, including the front/rear returns.
+    for z in (113,1457):
+        spans = sorted((lo[1],lo[1]+size[1]) for lo,size in side_parts.values()
+                       if lo[2] < z < lo[2]+size[2])
+        end = -224
+        for low,high in spans:
+            assert low <= end, ("Side ring gap",z,end,low)
+            end = max(end,high)
+        assert end == 224, ("Incomplete side ring",z,end)
     r=lambda v:(385+v[1]*0.29,28+v[2]*0.29)
     dim(d,r((0,-224,1479)),r((0,224,1479)),"448",22)
     dim(d,r((0,-180,135)),r((0,180,135)),"360 between posts",-24)
