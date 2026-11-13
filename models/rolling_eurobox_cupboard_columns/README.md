@@ -62,7 +62,7 @@ The [shopping list](BOM.md) specifies 20 × 4 steel, but CAD straps are 20 × 2.
 
 Under `exports/rolling_eurobox_cupboard_columns/`:
 
-- `assembly_instructions_A4.pdf`: five drawing-led A4 sheets with dimensions, cut lists and essential fit/safety notes.
+- `assembly_instructions_A4.pdf`: four drawing-led A4 sheets with dimensions, cut lists and essential fit/safety notes.
 - `runner_spacing_A4.pdf`: one-page runner layout for the workshop.
 - Five current SVG sheets, plus assembly and `timber_only` STL exports.
 
@@ -73,6 +73,27 @@ uv run --no-project models/rolling_eurobox_cupboard_columns/assembly_instruction
 ```
 
 The script reads native parameters, timber features and placement moves, checks the cut list and runner relationships, and refuses a changed default layout. It does not edit or regenerate the CAD design. Exports are untracked; the native source remains authoritative.
+
+### Native CAD view edition
+
+The separate four-page [native-view A4 guide](../../exports/rolling_eurobox_cupboard_columns/native_cad/assembly_instructions_A4.pdf)
+uses SolidCraft's own hidden-line-removed vector DXF exports for the isometric,
+plan, front, side and cropped runner details. Dimensions and labels are PDF/SVG
+overlays from the saved design, not native SolidCraft drawing dimensions.
+The original edition is retained; this edition writes only to `exports/rolling_eurobox_cupboard_columns/native_cad/`,
+including its own runner sheet, five SVG sheets, seven DXF views and export provenance.
+
+Regenerate under the workstation CAD lock with a finite process-group lifetime:
+
+```sh
+timeout --signal=TERM --kill-after=10s 15m flock -w 60 "${XDG_RUNTIME_DIR:-/tmp}/omp-heavy-verification-${UID}.lock" uv run --no-project models/rolling_eurobox_cupboard_columns/assembly_instructions.py --native
+```
+
+`native_views.py` exports from an independent CLI session without saving the design
+or touching the desktop session. The exports use orthographic cameras, millimetres
+and 0.01 mm curve chord tolerance; the generator checks frame projection extents
+within 0.01 mm and verifies the source file hash remains unchanged.
+Print at 100%; written dimensions govern. Physical fit and structural safety remain unverified.
 
 Check the axonometric base-corner occlusion:
 

@@ -259,7 +259,7 @@ def runner_elevation(parts):
         assert [b[1]-a[1] for a,b in zip(levels, levels[1:])] == expected_pitches
     line(d, (105, y(135)), (405, y(135)), INK, 0.8)
     label(d, 255, 31, "0 = bottom-ring top / post bottom = 135 above floor", 9)
-    label(d, 255, 17, "C1 underside: 0. T1 underside: -5. All rails: 20 high.", 9)
+    label(d, 255, 17, "Rail bottom = top - 20. C1 underside: 0; T1 underside: -5.", 9)
     label(d, 255, 3, "11 crate pairs (blue) + 8 toolbox pairs (green). Frame shown as outlines.", 9)
     return d
 
@@ -297,7 +297,7 @@ def main():
         c.drawString(36,24,f"11 crates / 8 cases | {date.today().isoformat()} | Native SHA256 {stamp}")
         if native:
             c.drawString(36, 36, "Native CAD linework / PDF dimension overlays - not to scale")
-        c.drawRightString(W-36,24,f"{page} / 5")
+        c.drawRightString(W-36,24,f"{page} / 4")
 
     def text(y, content, x=40, width=515):
         para = Paragraph(content,style)
@@ -340,10 +340,12 @@ def main():
     d,p=view(parts,"iso")
     drawing(d,"01_dimensioned_3d",235)
     y=text(228,"688 W x 448 D x 1479 H. Units: mm. A4 portrait, 100%.")
-    text(y,"<b>Unrated design.</b> Verify real-box fit, joints, fixings and anti-tip restraint before loading. Steel: CAD 2 mm / purchased 4 mm; crossing details require revision.")
+    text(y,"<b>Unrated:</b> verify fit, joints, fixings and anti-tip. Steel crossings: CAD 2 / purchased 4 mm.")
+    y=table(165,[["Fit / clearance", "Crates", "Toolboxes"],["Rail length / top above feet","448 / 12","448 (T1: 400) / 15"],["Bearing L,R / foot gap L,R","6,6 / 4,4","4,16 / 4,21"],["Next rail gap / top-ring gap","18 / 27","18 / 14"]],[210,110,195])
+    text(y,"T1 end insets: 24. Verify real undersides; foot uncertainty 2-3 mm. Toolbox latches face right; withdraw closed before opening.")
     c.showPage()
 
-    start("01 / Parts and hardware", "Finished lengths in mm; bracing connections unresolved")
+    start("01 / Parts and hardware", "mm; posts 24 W x 44 D; rails 44 H; stock kerf 3 + trim 20")
     rows=[["ID / material", "Qty", "Section", "Length / use"],
           ["A / spruce", "6", "24 x 44", "1300 - front/rear posts"],
           ["B / spruce", "4", "24 x 44", "688 - ring front/rear"],
@@ -355,7 +357,7 @@ def main():
           ["F0 / pine", "1", "20 x 20", "400 - tool right rail, level 1"],
           ["G / plywood", "4", "18 thick", "80 x 80 - caster pads"]]
     y=table(735,rows,[135,35,85,260])
-    y=table(y,[["Stock", "Qty", "Cuts per length"],["Spruce 24 x 44 x 2500","6","1300 + 688 + 400"],["Pine 20 x 20 x 2000","6","4 x 448"],["Pine 20 x 20 x 2000","1","3 x 448 + 400"],["Pine 20 x 20 x 2000","1","2 x 448"],["Beech 8 x 20 x 1000","3","2 x 448"],["Beech 8 x 20 x 1000","1","448 + 400"]],[210,40,265])
+    y=table(y,[["Stock", "Qty", "Cuts: number of lengths x pattern"],["Spruce 24 x 44 x 2500","6","6 x (1300 + 688 + 400)"],["Pine 20 x 20 x 2000","8","6 x (4 x 448); 1 x (3 x 448 + 400); 1 x (2 x 448)"],["Beech 8 x 20 x 1000","4","3 x (2 x 448); 1 x (448 + 400)"]],[170,35,310])
     y=table(y,[["Caster / pad", "mm / position", "Bracing", "mm / position"],
         ["Pads, 4; corner-flush","80 x 80 x 18","Centreline Z","91 / 1435"],
         ["Caster / wheel height","73 / dia. 50","Rear X endpoints","+/-332"],
@@ -363,12 +365,22 @@ def main():
         ["Edge to caster centre","40","Strip width","20"],
         ["Centre spacing W x D","608 x 368","CAD / bought thick.","2 / 4"],
         ["CAD centres X / Y","+/-304 / +/-184","Steel stock","6 x 2000"],
-        ["Hole pitch / dia.*","46 / 6.2","",""],
+        ["Holes (verify actual)","46 / 6.2","",""],
         ["Braked / unbraked","2 front / 2 rear","",""]],[140,120,130,125])
-    y=table(y,[["X bracing", "Qty", "CAD strip length", "Centreline span"],
+    y=table(y,[["X brace reference", "Qty", "Length, no end fixings", "Centreline span"],
         ["Rear","2",f"{next(v for n,v in braces if n.startswith('Rear')):.1f}","664 across / 1344 rise"],
         ["Left + right sides","4",f"{next(v for n,v in braces if n.startswith('Left')):.1f}","404 depth / 1344 rise"]],[150,40,120,205])
-    text(y,"Sections: posts 24 across / 44 deep; rails 44 high; toolbox rails 20 high. Stock: 3 mm kerf + 20 mm trim. *Verify actual holes. Brace lengths exclude connections; not drilling dimensions. Products: BOM.md.")
+    d=Drawing(510,150)
+    for shift,tool in ((0,False),(270,True)):
+        s=0.52; ox=shift+22
+        for x in (0,332): rectangle(d,ox+x*s,30,24*s,75)
+        rectangle(d,ox+24*s,50,(8 if tool else 20)*s,20*s,GREEN if tool else BLUE)
+        rectangle(d,ox+312*s,50,20*s,20*s,GREEN if tool else BLUE)
+        dim(d,(ox+24*s,105),(ox+332*s,105),"308 bay",15)
+        dim(d,(ox+(32 if tool else 44)*s,50),(ox+312*s,50),
+            "280 clear" if tool else "268 clear",-15)
+        label(d,shift+118,8,"Toolbox: 8 x 20 left / 20 x 20 right" if tool else "Crates: 20 x 20 both sides",8)
+    drawing(d,"07_runner_sections",40)
     c.showPage()
 
     start("02 / Frame projections", "Front, right side and plan; containers, runners and bracing omitted")
@@ -422,18 +434,6 @@ def main():
     text(76,"Pitch = top to top. Clear = lower top to next underside. Floor height = marked height + 135.")
     c.showPage()
 
-    start("04 / Runner sections and heights", "Datum: bottom-ring top = 0. Two rails per level.")
-    d=Drawing(510,150)
-    for shift,tool in ((0,False),(270,True)):
-        s=0.52; ox=shift+22
-        for x in (0,332): rectangle(d,ox+x*s,30,24*s,75)
-        rectangle(d,ox+24*s,50,(8 if tool else 20)*s,20*s,GREEN if tool else BLUE)
-        rectangle(d,ox+312*s,50,20*s,20*s,GREEN if tool else BLUE)
-        dim(d,(ox+24*s,105),(ox+332*s,105),"308 bay",15)
-        dim(d,(ox+(32 if tool else 44)*s,50),(ox+312*s,50),
-            "280 clear" if tool else "268 clear",-15)
-        label(d,shift+118,8,"Toolbox: 8 x 20 left / 20 x 20 right" if tool else "Crates: 20 x 20 both sides",8)
-    drawing(d,"07_runner_sections",550)
     crate=[]; tools=[]
     for prefix,count,records in (("Runner",11,crate),("Tool_ledger",8,tools)):
         for i in range(1,count+1):
@@ -441,18 +441,7 @@ def main():
             h=(120 if i<=4 else 75) if prefix=="Runner" else (175 if i<=3 else 120)
             feet=lo[2]+(8 if prefix=="Runner" else 5)
             records.append((i,h,lo[2],lo[2]+20,feet,feet+h))
-    rows=[["Crate", "Box H", "Rail bottom / top", "Tool", "Case H", "Rail bottom / top"]]
-    for i,crate_level in enumerate(crate):
-        ci,ch,cb,ct,*_=crate_level
-        right=["-", "-", "-"]
-        if i<len(tools):
-            ti,th,tb,tt,*_=tools[i]
-            right=[f"T{ti}",str(th),f"{tb-135:g} / {tt-135:g}"]
-        rows.append([f"C{ci}",str(ch),f"{cb-135:g} / {ct-135:g}"]+right)
-    y=table(525,rows,[45,50,157,45,50,168])
-    y=table(y,[["Fit / clearance", "Crates", "Toolboxes"],["Rail length / top above feet","448 / 12","448 (T1: 400) / 15"],["Bearing L,R / foot gap L,R","6,6 / 4,4","4,16 / 4,21"],["Next rail gap / top-ring gap","18 / 27","18 / 14"]],[210,110,195])
-    text(y,"T1 end insets: 24. Verify real undersides; foot uncertainty 2-3 mm. Toolbox latches face right; withdraw closed before opening.")
-    c.showPage(); c.save()
+    c.save()
     # One behavioral self-check: all native support levels obey the advertised contact/gap rules.
     assert crate[0][2] == 135 and crate[-1][-1] == 1408
     assert tools[0][2] == 130 and tools[-1][-1] == 1421

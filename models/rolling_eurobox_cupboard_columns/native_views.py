@@ -125,6 +125,9 @@ class NativeViews:
                        and not (name == "01_dimensioned_3d" and isinstance(item, Line)
                                 and item.strokeColor == self.ink)]
         drawing.contents = []
+        for item in annotations:
+            if getattr(item, "text", "") == "11 crate pairs (blue) + 8 toolbox pairs (green). Frame shown as outlines.":
+                item.text = "11 crate pairs + 8 toolbox pairs. Native linework; coloured height and pitch labels."
         if name == "01_dimensioned_3d":
             self.add(drawing, "iso", 0.24*math.sqrt(1.5), (252, 65))
         elif name == "02_plan_dimensions":
