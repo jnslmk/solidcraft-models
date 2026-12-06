@@ -40,6 +40,10 @@ Discover actual commands and argument schemas through the connected tools instea
 - Keep named driving parameters, their allowed ranges, real sketch constraints, and dependent features editable. Constrain sketches intentionally; explain any remaining degrees of freedom.
 - Design printable parts in their intended print pose: build plate at `z=0`, **Z+** as the print direction. Document exceptions and the relationship between assembly pose and print pose.
 - Preserve fixed mating interfaces; surface consequential interface or manufacturing tradeoffs before changing them.
+- **FDM edge finishing.** In print pose, default to fillets on exposed vertical corners and chamfers on exposed horizontal perimeters, especially at the build plate.
+  Preserve sealing faces, seating lands, and mating profiles. Record why a functional edge stays square.
+  Verify that the intended edges changed and remeasure nearby interfaces.
+  For parts designed to print support-free, inspect the exported STL in the slicer with supports off.
 
 ## Verify and deliver changed models
 
