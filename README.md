@@ -8,7 +8,7 @@ Editable parametric CAD designs made with [SolidCraft](https://github.com/tangen
 models/           native designs, grouped by model family
 exports/          generated print/exchange files and renders (ignored)
 docs/             general documentation and research
-.agents/skills/   project-local official SolidCraft skills
+.agents/skills/   official SolidCraft skills and repository workflows
 ```
 
 Use `models/<snake_case_family>/` for a model or related parts. Keep each
@@ -27,6 +27,11 @@ the default print export, with STEP when requested. Temporary screenshots and
 checkpoints belong in ignored `.codex-tmp/<task>/`, created when needed.
 
 ## Working with an agent
+
+Use the [industrial design skill](.agents/skills/industrial-design/SKILL.md)
+to develop a product concept or critique an existing part. The Markdown
+worksheet includes practical trials and examples for a garden trowel and a
+shelf pin.
 
 [AGENTS.md](AGENTS.md) defines the modeling and verification workflow. Four
 release-matched official skills are installed locally: modeling, editing,

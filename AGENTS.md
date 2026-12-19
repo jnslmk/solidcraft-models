@@ -9,10 +9,11 @@
 - The official checking skill also supports plain JSON saved designs for readable diffs. Distinguish a saved design from a command script; do not rename formats blindly or replace native source with a partial script.
 - Put disposable experiments, recovery copies, and inspection screenshots under ignored `.codex-tmp/<task>/`, creating the directory on use. Publish images only when requested.
 
-## Load the applicable official skills
+## Load the applicable skills
 
 Read these project-local instructions before the corresponding work:
 
+- **Design or critique a physical product or part:** use the repo-owned `.agents/skills/industrial-design/SKILL.md` for concepts, form, materials, usability and service. Pair it with the relevant SolidCraft skills when modeling.
 - **Create a part or new geometry:** `.agents/skills/solidcraft-modeling/SKILL.md`.
 - **Resize, repair, or extend an existing design:** `.agents/skills/solidcraft-editing/SKILL.md`; follow its pointer to modeling command references as needed.
 - **Create, change, or port any design:** also `.agents/skills/solidcraft-checking/SKILL.md` for constraint, parameter-range, and saved-design checks.
