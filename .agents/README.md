@@ -10,7 +10,7 @@ Downloaded archive: <https://codeload.github.com/tangency-labs/solidcraft/tar.gz
 (SHA-256 `b80471a1ee2270365dc8a8d3257499d41c998db9cbbc4c4a092eb083d66aee69`).
 The packages contain 15 upstream files, including all references, checking
 helpers, helper tests and the design-test template. `scripts/run.py` retains its
-upstream executable bit. This is the sole project-local installation.
+upstream executable bit. This is the sole project-local installation of the official skills. `model-preview/` beside them is a repo-owned skill, not vendored; the update below leaves it alone.
 
 The upstream `LICENSE-MIT`, `LICENSE-APACHE` and `NOTICE` are preserved beside the
 packages in `skills/`; SolidCraft contributors license this material under MIT
