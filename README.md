@@ -12,7 +12,7 @@ docs/             general documentation and research
 ```
 
 Use `models/<snake_case_family>/` for a model or related parts. Keep each
-part/assembly's authoritative `.solidcraft` document there, with a family
+part/assembly's authoritative `.sc` document there, with a family
 `README.md` describing its purpose, important parameters, interfaces, material,
 tolerances, print orientation and verification. Add intentionally repeatable build
 scripts or geometry checks alongside the design only when needed.

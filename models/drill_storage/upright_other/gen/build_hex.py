@@ -35,5 +35,5 @@ if __name__=="__main__":
     which=sys.argv[1]; parts=tuple(sys.argv[2].split(",")) if len(sys.argv)>2 else ("base","insert","cover","stack")
     v={"allen":ALLEN,"bits":BITS,"bits_double":BITS_DOUBLE}[which]
     build(v,f"{which}.json",parts)
-    r,res=run(f"{which}.json","--save",f"{which}.solidcraft")
+    r,res=run(f"{which}.json","--save",f"{which}.sc")
     print(r.stderr[:800])

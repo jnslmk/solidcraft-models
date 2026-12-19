@@ -15,7 +15,7 @@ A split inline holder for a nominal **121 × 121 × 30 mm** square filter. Print
 
 Use PETG. Print the adapters flange down and the frame flat, in the native orientation with the bed at Z=0. The taller adapter stands 87 mm high on a 150 × 150 mm flange. The parts slice with supports disabled.
 
-The native source is [filter_housing.solidcraft](filter_housing.solidcraft). Print the screw-side adapter, the frame, and one of the two nut-side versions. The exports directory is local and ignored by Git.
+The native source is [filter_housing.sc](filter_housing.sc). Print the screw-side adapter, the frame, and one of the two nut-side versions. The exports directory is local and ignored by Git.
 
 - [Screw-side adapter](../../exports/solder_fume_filter_housing/hose_adapter.stl)
 - [Nut-side adapter](../../exports/solder_fume_filter_housing/hose_adapter_nut_side.stl)

@@ -88,7 +88,7 @@ Edge finishing:
 
 ## Parameters
 
-Favourites are marked ★. The hose parameters keep the names and values from `filter_housing.solidcraft`. Change them in both designs together.
+Favourites are marked ★. The hose parameters keep the names and values from `filter_housing.sc`. Change them in both designs together.
 
 | Parameter | Default | Checked range | Purpose |
 | --- | ---: | ---: | --- |

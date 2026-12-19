@@ -19,3 +19,4 @@ __pycache__/
 
 # Legacy assembly embeds restricted GrabCAD geometry; the native replacement is tracked.
 /models/eurobox_cupboard/cupboard.solidcraft
+/models/eurobox_cupboard/cupboard.sc

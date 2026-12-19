@@ -1,6 +1,6 @@
 # Eurobox cupboard — small-runner variant
 
-Separate twelve-level variant; the original ten-level cupboard and its plan/BOM remain unchanged. Editable native design: `models/eurobox_cupboard/cupboard_small_runners.solidcraft`. Timber-only export: `exports/eurobox_cupboard/cupboard_timber_small_runners.stl`.
+Separate twelve-level variant; the original ten-level cupboard and its plan/BOM remain unchanged. Editable native design: `models/eurobox_cupboard/cupboard_small_runners.sc`. Timber-only export: `exports/eurobox_cupboard/cupboard_timber_small_runners.stl`.
 
 ## Layout and contact
 

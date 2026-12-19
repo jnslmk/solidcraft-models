@@ -90,7 +90,7 @@ def check(name, expected):
         script.write_text(json.dumps({"commands": commands}))
         result = subprocess.run(
             ["solidcraft-cli", "run", str(script), "--in",
-             str(HERE / f"{name}.solidcraft"), "--results"],
+             str(HERE / f"{name}.sc"), "--results"],
             capture_output=True, text=True, check=True,
         )
     results = json.loads(result.stdout)

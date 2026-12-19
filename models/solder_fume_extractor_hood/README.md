@@ -13,7 +13,7 @@ A round pickup hood for a nominal 100 mm flexible hose and a LogiLink AA0184 mic
 
 Print one part in PETG with the inlet down and the spigot up, as modeled. Use 0.16 mm layers for the thread. The mount has a 1 mm chamfer along its exposed top edges, and the spigot has a 0.5 mm chamfer at the inside lip. The mouth and mount share a flat bed plane with 0.4 mm relief on the outside edge. The inner inlet edge stays square to preserve the full opening and the rim thickness.
 
-[Editable SolidCraft design](extractor_hood.solidcraft) · [Print STL](../../exports/solder_fume_extractor_hood/extractor_hood.stl)
+[Editable SolidCraft design](extractor_hood.sc) · [Print STL](../../exports/solder_fume_extractor_hood/extractor_hood.stl)
 
 ## Adjustable dimensions
 

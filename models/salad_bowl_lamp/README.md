@@ -1,12 +1,12 @@
 # Salad-bowl pendant lamp
 
-SolidCraft port of the Build123D `salad_bowl_lamp`. A 201 mm stainless salad bowl is hung upside down from a flex, and a printed grille of concentric rings on a four-arm cross drops into its mouth. The grille is held by an exact taper seat and, optionally, disc magnets. The native `.solidcraft` files are authoritative; STL/STEP in `exports/salad_bowl_lamp/` are untracked deliverables.
+SolidCraft port of the Build123D `salad_bowl_lamp`. A 201 mm stainless salad bowl is hung upside down from a flex, and a printed grille of concentric rings on a four-arm cross drops into its mouth. The grille is held by an exact taper seat and, optionally, disc magnets. The native `.sc` files are authoritative; STL/STEP in `exports/salad_bowl_lamp/` are untracked deliverables.
 
 | File | Role |
 | --- | --- |
-| `salad_bowl_lamp_shade.solidcraft` | The printed grille (rings, hub, 4 arms, outer band with notch and optional magnet pockets). |
-| `salad_bowl_lamp_fit_test.solidcraft` | The outer band alone (about 29 g). **Print it first.** Same band construction as the shade. Default `magnet_count` is 8 in the export. |
-| `salad_bowl_lamp_bowl_reference.solidcraft` | The bought bowl as a spherical-cap mock, in lamp pose. **Not printed.** It is a reference for fit checks and previews, and has no bulge or hole. It is exported as STEP only. |
+| `salad_bowl_lamp_shade.sc` | The printed grille (rings, hub, 4 arms, outer band with notch and optional magnet pockets). |
+| `salad_bowl_lamp_fit_test.sc` | The outer band alone (about 29 g). **Print it first.** Same band construction as the shade. Default `magnet_count` is 8 in the export. |
+| `salad_bowl_lamp_bowl_reference.sc` | The bought bowl as a spherical-cap mock, in lamp pose. **Not printed.** It is a reference for fit checks and previews, and has no bulge or hole. It is exported as STEP only. |
 | `check.py` | Read-only checks of the saved designs: defaults, STL volumes, and with `--walk` every parameter endpoint. |
 
 ## Driving parameters (all live in the native design)

@@ -1,7 +1,7 @@
 # drill_storage / sideways_and_bin
 
 Port of the Build123D `drill_storage` **sideways wood**, **sideways metal** and the parametric **bin** (base + lid).
-Native `.solidcraft` designs are authoritative; STLs in `exports/drill_storage/sideways_and_bin/` are untracked deliverables.
+Native `.sc` designs are authoritative; STLs in `exports/drill_storage/sideways_and_bin/` are untracked deliverables.
 Material PETG (ASA for the guide base, TPU for the grip cartridge, as in the source); dimensions in mm.
 
 ## Parts

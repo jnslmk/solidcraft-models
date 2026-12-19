@@ -14,7 +14,7 @@ from check import CASE_SKETCHES, RANGES as CASE_RANGES, check_catches, expected_
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-SOURCE = HERE / "room_ambient_sensor_assembly.solidcraft"
+SOURCE = HERE / "room_ambient_sensor_assembly.sc"
 TOL = 0.002
 COMPONENTS = {
     "Enclosure base", "Enclosure lid", "Wemos D1 mini", "Connected perfboard",

@@ -20,9 +20,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 EXPORTS = HERE.parents[1] / "exports" / "salad_bowl_lamp"
-SHADE = HERE / "salad_bowl_lamp_shade.solidcraft"
-FIT = HERE / "salad_bowl_lamp_fit_test.solidcraft"
-BOWL = HERE / "salad_bowl_lamp_bowl_reference.solidcraft"
+SHADE = HERE / "salad_bowl_lamp_shade.sc"
+FIT = HERE / "salad_bowl_lamp_fit_test.sc"
+BOWL = HERE / "salad_bowl_lamp_bowl_reference.sc"
 
 # (low, default, high) for the shade/fit_test walk; magnet_d/magnet_t are walked with 8 pockets.
 RANGES = {

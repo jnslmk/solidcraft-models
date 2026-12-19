@@ -1,6 +1,6 @@
 # AUER Toolbox Pro layout references
 
-Authoritative editable sources: `tb_4311.solidcraft` and `tb_4316.solidcraft`. Each native design has **7 bodies and 22 geometric timeline features**, using expression-driven primitives rather than sketches. These are independent, approximate references for purchased boxes, not imported manufacturer CAD, printable replacement parts or enclosure-print designs. Their resting pose has its lowest surface at **Z=0**.
+Authoritative editable sources: `tb_4311.sc` and `tb_4316.sc`. Each native design has **7 bodies and 22 geometric timeline features**, using expression-driven primitives rather than sketches. These are independent, approximate references for purchased boxes, not imported manufacturer CAD, printable replacement parts or enclosure-print designs. Their resting pose has its lowest surface at **Z=0**.
 
 ## Published dimensions
 
@@ -8,8 +8,8 @@ All dimensions are in millimetres. The F4 appearance is a **dark-grey case with 
 
 | Native source | Product | Published exterior L × W × H | Published inlet | Published usable interior height |
 |---|---|---:|---:|---:|
-| `tb_4311.solidcraft` | TB 4311 F4 | 400 × 300 × 120 | 394 × 248 | 77 |
-| `tb_4316.solidcraft` | TB 4316 F4 | 400 × 300 × 175 | 394 × 248 | 132 |
+| `tb_4311.sc` | TB 4311 F4 | 400 × 300 × 120 | 394 × 248 | 77 |
+| `tb_4316.sc` | TB 4316 F4 | 400 × 300 × 175 | 394 × 248 | 132 |
 
 The inlet is not a guaranteed rectangular interior volume. Floor footprint, wall draft and local intrusions are not dimensioned by these catalogue values. Product codes do not directly encode the exterior heights.
 
@@ -31,4 +31,4 @@ See [the product research](../../docs/auer-toolbox-pro-research.md) for publishe
 
 **Verified 2026-11-12, SolidCraft CLI 0.40.1:** saved-native reload and all **9 toolbox states** passed the updated cupboard checker, including both discrete heights and restoration. Actual four-foot bottom-face areas/centres, independent case volumes/centres of mass, exterior bounds and clean timelines matched the photo-envelope interpretation. Isometric and underside views were inspected. Both standalone STLs were regenerated and their envelopes match the saved geometry exactly at the checked precision; all four toolbox/cupboard exports agree within **0.001 mm**. This is CAD verification, not physical fit or load approval.
 
-STL references are under `exports/auer_toolbox_pro/` at the repository root. They are visual/layout exports, not a recommendation to print replacement boxes. The native `.solidcraft` files remain authoritative. **Historical checks, 2026-10-29 (before the underside-photo revision):** the [two-column cupboard checker](../rolling_eurobox_cupboard_columns/check.py) passed 9 saved-native toolbox states, including both discrete height settings and restoration. Exterior bounds, inlet dimensions, usable height and independently calculated body volumes matched; timelines were clean. Both isometric views and an interior section were inspected, and STL envelopes matched within 0.001 mm. These results do not validate the revised feet or establish that existing exports match them. Physical fit and printability are not validated.
+STL references are under `exports/auer_toolbox_pro/` at the repository root. They are visual/layout exports, not a recommendation to print replacement boxes. The native `.sc` files remain authoritative. **Historical checks, 2026-10-29 (before the underside-photo revision):** the [two-column cupboard checker](../rolling_eurobox_cupboard_columns/check.py) passed 9 saved-native toolbox states, including both discrete height settings and restoration. Exterior bounds, inlet dimensions, usable height and independently calculated body volumes matched; timelines were clean. Both isometric views and an interior section were inspected, and STL envelopes matched within 0.001 mm. These results do not validate the revised feet or establish that existing exports match them. Physical fit and printability are not validated.

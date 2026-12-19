@@ -16,7 +16,7 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-DESIGN = HERE / "lens_cap.solidcraft"
+DESIGN = HERE / "lens_cap.sc"
 STL = ROOT / "exports/lens_cap/lens_cap.stl"
 sys.path.insert(0, str(HERE.parent / "led_profiles"))
 from export_stl import validate_stl  # noqa: E402

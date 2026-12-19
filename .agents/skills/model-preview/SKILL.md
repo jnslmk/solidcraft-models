@@ -13,7 +13,7 @@ Builds one self-contained WebGL page from a **saved** design and renders it in t
 2. **Build** from the repository root:
    ```sh
    uv run -q --no-project --with numpy --with fast-simplification \
-     python .agents/skills/model-preview/scripts/build_viewer.py models/<family>/<design>.solidcraft
+     python .agents/skills/model-preview/scripts/build_viewer.py models/<family>/<design>.sc
    ```
    - The builder prints the HTML path, then a JSON line with `triangles`, `source_triangles`, `bytes` and `timeline_errors`.
    - By default it shows every visible body. Add `--bodies NAME ...` to focus on the changed parts of a large assembly.

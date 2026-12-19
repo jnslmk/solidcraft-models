@@ -1,6 +1,6 @@
 # Notched plate sketch
 
-`notched_plate.solidcraft` is the authoritative editable design. It contains one fully constrained XY sketch, `NotchedPlateProfile`, matching the supplied photograph's outline: a tall plate, flared open-top slot, four rounded outside corners, and one lower circular hole. No extrusion or thickness was requested.
+`notched_plate.sc` is the authoritative editable design. It contains one fully constrained XY sketch, `NotchedPlateProfile`, matching the supplied photograph's outline: a tall plate, flared open-top slot, four rounded outside corners, and one lower circular hole. No extrusion or thickness was requested.
 
 The photograph has no scale. All dimensions below are proportional estimates, not measurements of the photographed object.
 

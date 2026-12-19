@@ -1,6 +1,6 @@
 # Rolling Eurobox cupboard
 
-Editable source: `rolling_cupboard.solidcraft`. A new, independent single-column layout; the existing three-bay cupboard is unchanged. Ten 400 × 300 mm purchased crates: **four 120 mm high below six 75 mm high**. Front is Y−, Z is up, floor at Z=0. This is furniture, not a printable part; materials are spruce/pine, plywood, purchased PP crates and metal/TPE casters.
+Editable source: `rolling_cupboard.sc`. A new, independent single-column layout; the existing three-bay cupboard is unchanged. Ten 400 × 300 mm purchased crates: **four 120 mm high below six 75 mm high**. Front is Y−, Z is up, floor at Z=0. This is furniture, not a printable part; materials are spruce/pine, plywood, purchased PP crates and metal/TPE casters.
 
 ## Dimensions and construction
 

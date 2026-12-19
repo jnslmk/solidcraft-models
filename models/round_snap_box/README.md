@@ -1,6 +1,6 @@
 # Round snap box
 
-`round_snap_box.solidcraft` is the editable, authoritative native design: a round,
+`round_snap_box.sc` is the editable, authoritative native design: a round,
 flush-closing box with a snap-on lid, ported from the Build123D `round_snap_box`
 model. Default usable interior is **78 mm diameter x 20 mm deep**. Two separate
 named printable bodies sit side by side in one design, both in print pose:

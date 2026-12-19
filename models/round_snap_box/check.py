@@ -25,7 +25,7 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-DESIGN = HERE / "round_snap_box.solidcraft"
+DESIGN = HERE / "round_snap_box.sc"
 sys.path.insert(0, str(HERE.parent / "led_profiles"))
 from export_stl import validate_stl  # noqa: E402
 

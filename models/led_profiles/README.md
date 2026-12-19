@@ -2,13 +2,13 @@
 
 SolidCraft recreations of `models/led_profiles/endcap.py` and
 `endcap_wired.py` in the sibling `build123d-models` repository. The native
-`.solidcraft` documents are the authoritative editable models here; generated
+`.sc` documents are the authoritative editable models here; generated
 print/exchange exports belong in `exports/led_profiles/`.
 
-- `endcap.solidcraft`: standard endcap with a relieved flange and open-channel plug.
-- `endcap_wired.solidcraft`: longer flange providing cable-turning room between
+- `endcap.sc`: standard endcap with a relieved flange and open-channel plug.
+- `endcap_wired.sc`: longer flange providing cable-turning room between
   the gland and the tube's wiring cavity.
-- `endcap_native_unfinished.solidcraft`: repaired, fully procedural standard
+- `endcap_native_unfinished.sc`: repaired, fully procedural standard
   endcap for SolidCraft **0.40.1 / SMLib**. The historical filename is retained;
   see the native rebuild status below before choosing it for printing.
 
@@ -58,7 +58,7 @@ views were inspected.
 Native default volume is **7229.994166 mm³**, versus the independent source's
 7209.672471 mm³: a **20.321695 mm³ (0.282%)** difference. Exact source
 equivalence and physical fit remain unestablished. The precision hybrid
-`endcap.solidcraft` and its exports remain unchanged; the wired native variant
+`endcap.sc` and its exports remain unchanged; the wired native variant
 has not been regenerated.
 
 The separate direct export `exports/led_profiles/endcap_native.stl` has
@@ -164,7 +164,7 @@ the regression check do not require them.
 ```sh
 mkdir -p .codex-tmp/endcap-export
 part=endcap # or endcap_wired
-solidcraft-cli run --in "models/led_profiles/$part.solidcraft" \
+solidcraft-cli run --in "models/led_profiles/$part.sc" \
   --out ".codex-tmp/endcap-export/$part.step"
 uv run --script models/led_profiles/export_stl.py \
   ".codex-tmp/endcap-export/$part.step" "exports/led_profiles/$part.stl"

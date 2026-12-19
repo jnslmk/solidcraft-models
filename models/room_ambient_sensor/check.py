@@ -165,7 +165,7 @@ def main():
     with TemporaryDirectory(prefix="room-sensor-check-", dir=scratch) as directory:
         script, output = Path(directory)/"walk.json", Path(directory)/"results.json"
         script.write_text(json.dumps({"commands": commands}))
-        result = subprocess.run(["solidcraft-cli", "run", str(script), "--in", str(HERE/"room_ambient_sensor.solidcraft"),
+        result = subprocess.run(["solidcraft-cli", "run", str(script), "--in", str(HERE/"room_ambient_sensor.sc"),
                                 "--results", "--json-out", str(output)], capture_output=True, text=True)
         assert result.returncode == 0, result.stderr
         results = json.loads(output.read_text())

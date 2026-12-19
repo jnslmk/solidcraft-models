@@ -1,6 +1,6 @@
 # Wire clamp: printed body and thumbscrew
 
-Editable source: [`wire_clamp.solidcraft`](wire_clamp.solidcraft) (native, authoritative).
+Editable source: [`wire_clamp.sc`](wire_clamp.sc) (native, authoritative).
 Printable exports: [`../../exports/wire_clamp/`](../../exports/wire_clamp/) (generated, untracked).
 Read-only checks: [`check.py`](check.py).
 

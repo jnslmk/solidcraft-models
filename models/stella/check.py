@@ -56,9 +56,9 @@ RANGES = {
     },
 }
 PARTS = {
-    "core": ("stella_core.solidcraft", "StellaCore"),
-    "offset": ("stella_offset_core.solidcraft", "StellaOffsetCore"),
-    "clamp": ("stella_profile_clamp.solidcraft", "StellaProfileClamp"),
+    "core": ("stella_core.sc", "StellaCore"),
+    "offset": ("stella_offset_core.sc", "StellaOffsetCore"),
+    "clamp": ("stella_profile_clamp.sc", "StellaProfileClamp"),
 }
 # FreeCAD source (Tip) volumes; rolled back to the feature before its FDM chamfer, the port matches them.
 SOURCE = {

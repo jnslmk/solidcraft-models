@@ -29,7 +29,7 @@ from reportlab.platypus import Paragraph, Table, TableStyle
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "exports" / HERE.name
-SOURCE = HERE / "rolling_cupboard_columns.solidcraft"
+SOURCE = HERE / "rolling_cupboard_columns.sc"
 INK = colors.HexColor("#243444")
 WOOD = colors.HexColor("#ead6b6")
 BLUE = colors.HexColor("#24658b")

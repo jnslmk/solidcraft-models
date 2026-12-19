@@ -5,16 +5,16 @@ SolidCraft port of the Build123D `drill_storage` sub-variants `allen`, `hex.bits
 drill sets live in `../upright/`; the family README is `../README.md`. Same Gridfinity foot, cover bore (39.6 mm),
 collar (39.2 mm) and cartridge (35.68 mm) as the family, so covers/bases interchange within a footprint.
 
-The native `.solidcraft` files are authoritative. `gen/` holds the scripts that **created** them
+The native `.sc` files are authoritative. `gen/` holds the scripts that **created** them
 (they build a command script and run it with `solidcraft-cli run … --save`; they never edit an existing design).
 After editing a design, do not regenerate it unless the layout itself changes.
 
 | design | footprint | bodies (print pose, z=0 bed) |
 | --- | --- | --- |
-| `drill_storage_allen.solidcraft` | 1x1, 8 hex keys 1.5–8 mm x 50 mm | Base, Insert, Cover, LidBody, StackLips |
-| `drill_storage_bits.solidcraft` | 1x1, 16 hex 1/4" bits x 25 mm (4x4 grid) | Base, Insert, Cover, LidBody, StackLips |
-| `drill_storage_bits_double.solidcraft` | 1x2, 36 labelled bits (4x9) | Base, Insert, Cover (the source has no stackable cover) |
-| `drill_storage_dremel.solidcraft` | 1x2, 55 shank bores 1–3.1 mm | Base, Insert, Cover, LidBody, StackLips |
+| `drill_storage_allen.sc` | 1x1, 8 hex keys 1.5–8 mm x 50 mm | Base, Insert, Cover, LidBody, StackLips |
+| `drill_storage_bits.sc` | 1x1, 16 hex 1/4" bits x 25 mm (4x4 grid) | Base, Insert, Cover, LidBody, StackLips |
+| `drill_storage_bits_double.sc` | 1x2, 36 labelled bits (4x9) | Base, Insert, Cover (the source has no stackable cover) |
+| `drill_storage_dremel.sc` | 1x2, 55 shank bores 1–3.1 mm | Base, Insert, Cover, LidBody, StackLips |
 
 Materials: Base ASA (black), Insert TPU (black), Cover / LidBody / StackLips PETG (translucent).
 Print poses: Base foot down, cavity up; Insert flat side down (grip lands at the bed), bores up; Cover and LidBody
@@ -71,4 +71,4 @@ as its own body and then merged by the body join that follows; the final Base is
 - Cover roof edge keeps the source's R2.5 pillow fillet on the bed side (not the repo's default chamfer); LidBody uses the 45° bevel as the source. Rim chamfers (0.4 mm) are kept; the collar groove, seat, snap and key faces are mating and left square.
 - bits_double has no stackable cover (none in the source).
 - Not verified: physical fits (guide, TPU land, snap, glue joint), FDM printing, slicer supports-off check, hex vertex clearance against real bits.
-- The `.solidcraft` files are large (3–30 MB) because the 55/36/16 sockets are many features; the dremel design takes minutes to rebuild.
+- The `.sc` files are large (3–30 MB) because the 55/36/16 sockets are many features; the dremel design takes minutes to rebuild.

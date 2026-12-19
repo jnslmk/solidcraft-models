@@ -2,10 +2,10 @@
 """Generator: writes the SolidCraft command script that CREATES the native shade.
 
     python3 models/spiral_vase_lampshade/build_script.py --out build.json
-    solidcraft-cli run build.json --save spiral_vase_lampshade.solidcraft
+    solidcraft-cli run build.json --save spiral_vase_lampshade.sc
 
 It creates a design from scratch; it does not edit one. The saved
-`spiral_vase_lampshade.solidcraft` is the authoritative source -- change the
+`spiral_vase_lampshade.sc` is the authoritative source -- change the
 shade through its parameters there, not by editing this file, and do not
 regenerate over it unless the construction itself (section count, sampling)
 must change. The generator exists because the body is 50 near-identical lofted

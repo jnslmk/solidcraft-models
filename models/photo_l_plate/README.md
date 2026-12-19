@@ -1,6 +1,6 @@
 # Photo L plate
 
-Flat L-shaped plate recreated from the supplied paper template on a centimetre cutting mat. `photo_l_plate.solidcraft` is the authoritative editable design. No mounting holes were visible, so none were added.
+Flat L-shaped plate recreated from the supplied paper template on a centimetre cutting mat. `photo_l_plate.sc` is the authoritative editable design. No mounting holes were visible, so none were added.
 
 Thickness is specified by the user; all other dimensions are approximate photo-derived values, not measured mating dimensions. Confirm them against the original before relying on a close fit. The paper's slightly irregular edges are represented by straight perpendicular arms, a clipped outer elbow and a circular inner elbow.
 

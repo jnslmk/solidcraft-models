@@ -83,7 +83,7 @@ def main():
         script = Path(directory) / "check.json"
         script.write_text(json.dumps({"commands": commands}))
         result = subprocess.run(
-            ["solidcraft-cli", "run", str(script), "--in", str(HERE / "rolling_cupboard.solidcraft"), "--results"],
+            ["solidcraft-cli", "run", str(script), "--in", str(HERE / "rolling_cupboard.sc"), "--results"],
             capture_output=True, text=True, check=True,
         )
     for state in json.loads(result.stdout)[::2]:

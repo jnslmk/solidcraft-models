@@ -1,6 +1,6 @@
 # Spiral vase lampshade, "waves"
 
-`spiral_vase_lampshade.solidcraft` is the editable, authoritative native design.
+`spiral_vase_lampshade.sc` is the editable, authoritative native design.
 It is a 185.8 mm vase-mode lampshade on an 83 mm collar. Six petals twist up an
 ovoid body, pinch to nothing at half height and come back inverted. The shell is
 0.8 mm thick and prints as one spiralised perimeter, with no supports and no seam.

@@ -95,7 +95,7 @@ def main():
         ("crate_h", 220), ("foot_h", 8), ("foot_h", 14), ("foot_h", 12),
         ("wall", 3), ("wall", 5),
     ]
-    for design in walk(HERE / "eurobox.solidcraft", changes):
+    for design in walk(HERE / "eurobox.sc", changes):
         params = {p["name"]: p["value"] for p in design["params"]}
         assert len(design["bodies"]) == 1
         crate(design["bodies"][0], params["crate_h"], params["foot_h"], params["wall"])
@@ -108,7 +108,7 @@ def main():
         ("bay_w", (316, 320, 316)), ("frame_d", (410, 430, 420)),
         ("frame_h", (1990, 2050, 2000)), ("crate_wall", (3, 5)),
     ) for value in values]
-    path = HERE.parent / "eurobox_cupboard/cupboard_slide.solidcraft"
+    path = HERE.parent / "eurobox_cupboard/cupboard_slide.sc"
     for design in walk(path, changes):
         params = {p["name"]: p["value"] for p in design["params"]}
         bodies = {b["name"]: b for b in design["bodies"]}

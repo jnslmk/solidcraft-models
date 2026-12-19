@@ -1,7 +1,7 @@
 """Build a self-contained interactive 3D viewer (one HTML file) from a saved SolidCraft design.
 
 Usage (from the repository root):
-    python3 .agents/skills/model-preview/scripts/build_viewer.py models/<family>/<design>.solidcraft
+    python3 .agents/skills/model-preview/scripts/build_viewer.py models/<family>/<design>.sc
         [--bodies NAME ...] [--all] [--out PATH] [--title TEXT] [--bed MM] [--budget BYTES]
 
 Reads the design with `solidcraft-cli` (never edits it), exports each visible body as a

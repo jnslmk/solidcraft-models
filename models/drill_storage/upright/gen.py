@@ -2,9 +2,9 @@
 """Generator: CREATES one upright drill-storage design per tool set.
 
     python3 gen.py wood            # writes build_wood.json (a SolidCraft command script)
-    solidcraft-cli run build_wood.json --save drill_storage_wood.solidcraft
+    solidcraft-cli run build_wood.json --save drill_storage_wood.sc
 
-The saved ``.solidcraft`` designs are the editable source. This script exists
+The saved ``.sc`` designs are the editable source. This script exists
 because the three sets share every feature and differ only in their frozen
 bore layout, legend, label and longest tool (``sets.json``, copied from the
 build123d source's ``sets.py`` output). Re-running it rebuilds a design from

@@ -4,8 +4,8 @@ Compact side-ventilated **108 × 74 × 44.4 mm assembled** tabletop enclosure fo
 
 ## Files and researched hardware
 
-- Authoritative editable source: [`room_ambient_sensor.solidcraft`](room_ambient_sensor.solidcraft). Native named parameters and timeline features; no alternate generator.
-- Populated native assembly: [`room_ambient_sensor_assembly.solidcraft`](room_ambient_sensor_assembly.solidcraft), with installed hardware references and inspection views; **not a printable assembly export**.
+- Authoritative editable source: [`room_ambient_sensor.sc`](room_ambient_sensor.sc). Native named parameters and timeline features; no alternate generator.
+- Populated native assembly: [`room_ambient_sensor_assembly.sc`](room_ambient_sensor_assembly.sc), with installed hardware references and inspection views; **not a printable assembly export**.
 - The case-only file is authoritative for printing. The populated assembly is a fit reference and must have matching case geometry before using it to assess fit.
 - Printable parts: [`../../exports/room_ambient_sensor/base.stl`](../../exports/room_ambient_sensor/base.stl) and [`lid.stl`](../../exports/room_ambient_sensor/lid.stl). Generated exports are intentionally untracked. Both are centered independently in XY, with minimum Z=0; regenerate after editing the case.
 - Cited controller/DHT research: [`../../docs/room-sensor-board-research.md`](../../docs/room-sensor-board-research.md).

@@ -3,7 +3,7 @@
     python3 models/spiral_vase_lampshade/check.py            # reload + default state (~5 min)
     python3 models/spiral_vase_lampshade/check.py --walk     # also the three range states, in parallel
 
-Reloads `spiral_vase_lampshade.solidcraft` in an independent `solidcraft-cli`
+Reloads `spiral_vase_lampshade.sc` in an independent `solidcraft-cli`
 session and asserts: every sketch at dof 0, no timeline error or warning, one
 closed body, volume and bounding box against values integrated independently
 from the build123d source's own field functions (`wave.outer_point` /
@@ -29,7 +29,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DESIGN = HERE / "spiral_vase_lampshade.solidcraft"
+DESIGN = HERE / "spiral_vase_lampshade.sc"
 
 DEFAULT = {
     "base_dia": "83 mm", "max_dia": "115.5 mm", "mouth_dia": "84 mm", "height": "185.8 mm",

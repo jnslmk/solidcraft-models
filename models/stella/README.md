@@ -7,15 +7,15 @@ two interpenetrating tetrahedra built from twelve 1.5 m LED aluminium profiles. 
 vertex cores carry the profile ends in integrated saddles, and 24 counter-clamps hold the
 profiles with two M3 screws each, into heat-set inserts in the cores.
 
-The native `.solidcraft` files are authoritative. Exports in `exports/stella/` are derived.
+The native `.sc` files are authoritative. Exports in `exports/stella/` are derived.
 
 | File | Contents | Count in the assembly |
 |---|---|---|
-| `stella_core.solidcraft` | Base vertex core: organic triangular web, three saddles, six M3 insert bosses | 4 |
-| `stella_offset_core.solidcraft` | Offset vertex core: the same saddles moved out by the 30.75 mm crossing offset | 4 |
-| `stella_profile_clamp.solidcraft` | Counter-clamp: arch over the profile, two counterbored M3 clearance holes | 24 |
-| `stella_lamp_simplified.solidcraft` | Non-printed stand-in for one 1.5 m LED lamp (profile, diffuser, endcaps, glands, cable stubs) | 12 |
-| `stella_octangula.solidcraft` | Assembly: the four designs above as linked components | 44 occurrences |
+| `stella_core.sc` | Base vertex core: organic triangular web, three saddles, six M3 insert bosses | 4 |
+| `stella_offset_core.sc` | Offset vertex core: the same saddles moved out by the 30.75 mm crossing offset | 4 |
+| `stella_profile_clamp.sc` | Counter-clamp: arch over the profile, two counterbored M3 clearance holes | 24 |
+| `stella_lamp_simplified.sc` | Non-printed stand-in for one 1.5 m LED lamp (profile, diffuser, endcaps, glands, cable stubs) | 12 |
+| `stella_octangula.sc` | Assembly: the four designs above as linked components | 44 occurrences |
 | `check.py` | Read-only checks of the three printed parts (see Verification) | |
 
 Material: PETG (not set on the bodies; SolidCraft's library has no PETG entry, so mass
@@ -61,7 +61,7 @@ and are not range-checked.
 
 ### Assembly
 
-`stella_octangula.solidcraft` records the source `StellaAssemblyParams` as reference parameters:
+`stella_octangula.sc` records the source `StellaAssemblyParams` as reference parameters:
 `TetrahedronSide` 1603.33 mm, `ClampInsertion` 45 mm, `CrossingOffset` 30.75 mm,
 `ProfileLength` 1500 mm, 24 clamps, two M3 screws per clamp. The occurrence placements are the
 source's fixed link placements. They do **not** follow these parameters, or changed part

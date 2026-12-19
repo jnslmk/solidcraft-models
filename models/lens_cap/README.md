@@ -1,6 +1,6 @@
 # Lens cap
 
-Editable source: [`lens_cap.solidcraft`](lens_cap.solidcraft).
+Editable source: [`lens_cap.sc`](lens_cap.sc).
 Printable export: [`../../exports/lens_cap/lens_cap.stl`](../../exports/lens_cap/lens_cap.stl) (generated, untracked).
 
 A push-on camera lens cap: a closed disc with a thin ring wall. It has no snap or thread. Friction holds it on the outside of the lens barrel, so the wall is deliberately thin and flexes onto the barrel. This is a native SolidCraft port of the build123d `lens_cap` model. At the defaults it matches the source exactly.
@@ -65,5 +65,5 @@ timeout 10m python3 models/lens_cap/check.py
 The checks need an installed `solidcraft-cli` and the Python standard library, and they reuse `models/led_profiles/export_stl.py` for STL validation. Re-export the STL after editing the design:
 
 ```sh
-solidcraft-cli run --in models/lens_cap/lens_cap.solidcraft --out exports/lens_cap/lens_cap.stl
+solidcraft-cli run --in models/lens_cap/lens_cap.sc --out exports/lens_cap/lens_cap.stl
 ```

@@ -157,5 +157,5 @@ def build(out,parts):
 if __name__=="__main__":
     parts=tuple(sys.argv[1].split(",")) if len(sys.argv)>1 else ("base","insert","cover","stack")
     build("dremel.json",parts)
-    r,res=run("dremel.json","--save","dremel.solidcraft","--validation","off")
+    r,res=run("dremel.json","--save","dremel.sc","--validation","off")
     print(r.stderr[:800])

@@ -2,7 +2,7 @@
 
 ## Source and layout
 
-- The editable native `.solidcraft` design is authoritative; exports are deliverables, not source.
+- The editable native `.sc` design is authoritative; exports are deliverables, not source.
 - Keep designs in `models/<snake_case_family>/`. Add a family README when adding a real model, documenting purpose, driving parameters and ranges, fixed/mating interfaces, tolerances, material, and print pose.
 - Keep generated exports in `exports/<family>/`; they are untracked. Keep durable general documentation and research in `docs/`.
 - Add scripts alongside a model only for intentional reproducible generators or checks. State whether a generator creates or edits a design; avoid a second, drifting definition of an existing native model.
@@ -24,7 +24,7 @@ The four `solidcraft-*` trees are the official v0.21.0 skills. Their optional Py
 ## Connect and preserve the working design
 
 1. Before connecting or troubleshooting control, read `docs/solidcraft-control-research.md`. Match documentation and tool schemas to the installed release.
-   - To open a native model in the desktop, invoke `solidcraft /absolute/path/to/model.solidcraft` directly. Avoid `xdg-open`: this workstation's file association opens these files in a browser. Reuse the running desktop/control bridge and preserve dirty work; keep an explicitly requested desktop session running after the agent finishes.
+   - To open a native model in the desktop, invoke `solidcraft /absolute/path/to/model.sc` directly. Avoid `xdg-open`: this workstation's file association opens these files in a browser. Reuse the running desktop/control bridge and preserve dirty work; keep an explicitly requested desktop session running after the agent finishes.
 2. For interactive work, use the MCP connection bridged to the user's desktop design. In v0.21.0, bare `solidcraft-cli mcp` creates a separate headless session; it does not edit the visible document.
 3. Inspect the active design, saved path, dirty state, parameters, timeline, sketches, and baseline measurements before mutation. If the target is ambiguous, resolve it first. Ask before opening another design over dirty desktop work.
 4. Preserve pre-existing file changes and unsaved work. Before mutation, take `edit.checkpoint` in its own call; preserve a recoverable on-disk baseline under `.codex-tmp/<task>/` when needed. Never reset, restore, or overwrite unrelated user work.

@@ -6,9 +6,9 @@ Build123D family `build123d-models/models/drill_storage`. Each holder is a
 
 | Design (authoritative source) | Set | Longest tool `max_len` | `cover_h` | Smooth assembled height |
 |---|---|---|---|---|
-| `drill_storage_wood.solidcraft` | Wood twist drills 2–10 mm + countersink | 121 mm | 109 mm | 19U (133 mm) |
-| `drill_storage_metal.solidcraft` | HSS drills 1–10 mm, step drill, tap | 132 mm | 116 mm | 20U (140 mm) |
-| `drill_storage_stone.solidcraft` | Masonry drills 3–12 mm | 150 mm | 137 mm | 23U (161 mm) |
+| `drill_storage_wood.sc` | Wood twist drills 2–10 mm + countersink | 121 mm | 109 mm | 19U (133 mm) |
+| `drill_storage_metal.sc` | HSS drills 1–10 mm, step drill, tap | 132 mm | 116 mm | 20U (140 mm) |
+| `drill_storage_stone.sc` | Masonry drills 3–12 mm | 150 mm | 137 mm | 23U (161 mm) |
 
 Each design contains five separate printable bodies, all in print pose on
 `z = 0` with Z+ as the build direction. The bodies are spaced along +X by
@@ -35,10 +35,10 @@ design. Run it as follows:
 
 ```sh
 python3 gen.py wood /path/build_wood.json
-solidcraft-cli run /path/build_wood.json --save drill_storage_wood.solidcraft
+solidcraft-cli run /path/build_wood.json --save drill_storage_wood.sc
 ```
 
-The saved `.solidcraft` files are the editable source. Change a saved design
+The saved `.sc` files are the editable source. Change a saved design
 through its parameters, not by regenerating it. Regenerate only to change a
 set's frozen bore layout. `sets.json` holds each set's bore and hex-socket
 positions, legend rows, label and `max_len`. These values were copied from the
