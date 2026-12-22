@@ -1,6 +1,6 @@
 # Rolling Eurobox and Toolbox Pro cupboard
 
-Editable source: `rolling_cupboard_columns.solidcraft`. This two-column version leaves the [original single-column model](../rolling_eurobox_cupboard/README.md) unchanged. The saved design has 153 bodies, 343 geometric features and 54 timber parts, with no sketches.
+Editable source: `rolling_cupboard_columns.sc`. This two-column version leaves the [original single-column model](../rolling_eurobox_cupboard/README.md) unchanged. The saved design has 153 bodies, 343 geometric features and 54 timber parts, with no sketches.
 
 ## Layout
 

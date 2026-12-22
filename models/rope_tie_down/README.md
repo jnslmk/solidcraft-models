@@ -1,6 +1,6 @@
 # Printable wall-mounted horn cleat
 
-Editable source: [`rope_tie_down_40.solidcraft`](rope_tie_down_40.solidcraft).
+Editable source: [`rope_tie_down_40.sc`](rope_tie_down_40.sc).
 Printable export: [`../../exports/rope_tie_down/rope_tie_down_40.stl`](../../exports/rope_tie_down/rope_tie_down_40.stl) (generated, untracked).
 
 A tapered oval horn bar on two mounting feet, inspired by the user's metal-cleat photograph. The feet are separate to avoid an elevated bridge during printing. The native design is authoritative; `check.py` only checks it.

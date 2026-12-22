@@ -87,7 +87,7 @@ def main():
         script.write_text(json.dumps({"commands": commands}))
         result = subprocess.run([
             "solidcraft-cli", "run", str(script), "--in",
-            str(HERE / "plant_support_174.solidcraft"), "--results",
+            str(HERE / "plant_support_174.sc"), "--results",
         ], capture_output=True, text=True)
         assert result.returncode == 0, result.stderr or result.stdout
     results = json.loads(result.stdout)

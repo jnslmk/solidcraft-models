@@ -82,7 +82,7 @@ def main():
         script = Path(directory) / "walk.json"
         script.write_text(json.dumps({"commands": commands}))
         result = subprocess.run(
-            ["solidcraft-cli", "run", str(script), "--in", str(HERE / "rope_tie_down_40.solidcraft"), "--results"],
+            ["solidcraft-cli", "run", str(script), "--in", str(HERE / "rope_tie_down_40.sc"), "--results"],
             capture_output=True, text=True, check=True,
         )
     states = json.loads(result.stdout)[::2]

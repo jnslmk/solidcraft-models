@@ -14,19 +14,17 @@ from tempfile import TemporaryDirectory
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent / "led_profiles"))
-from export_stl import validate_stl
+from export_stl import validate_stl  # noqa: E402
 
 RANGES = {
-    "case_length": (108, 116, 108), "case_width": (74, 82, 74),
-    "case_height": (42, 46, 42), "lid_clearance": (0.25, 0.6, 0.35),
-    "co2_width": (22, 26, 23),
-    "perfboard_width": (26, 28, 26), "perfboard_length": (28.5, 30.5, 28.5),
+    "case_length": (78, 86, 78), "case_width": (56, 62, 56),
+    "headroom": (2.4, 6.4, 2.4), "foot_height": (0.6, 1, 0.8), "lid_clearance": (0.25, 0.4, 0.3),
+    "co2_width": (22, 22.6, 22),
+    "perfboard_width": (26, 28, 26), "perfboard_length": (28.5, 29.5, 28.5),
     "perfboard_z": (12.5, 14, 13.4),
-    "lid_snap_t": (1, 1.4, 1.2), "lid_snap_length": (20, 24, 22),
-    "snap_engagement": (0.5, 0.7, 0.7), "pcb_clearance": (0.25, 0.4, 0.35),
-    "pcb_snap_t": (1, 1.2, 1.2), "mh_snap_length": (12, 14, 12),
+    "snap_engagement": (0.15, 0.25, 0.2), "pcb_clearance": (0.25, 0.4, 0.35),
     "pcb_top_gap": (0.15, 0.4, 0.25),
-    "outer_corner_radius": (1, 2, 1.5), "print_edge_chamfer": (0.2, 0.6, 0.4),
+    "outer_corner_radius": (9, 10, 10), "print_edge_chamfer": (1, 1.5, 1.4),
 }
 
 
@@ -34,46 +32,51 @@ def expected_volumes(p):
     """Independent box/triangle/cylinder integration of the native features.
 
     No CAD-reported volumes or feature success flags enter these expectations.
-    The shortened supports are 8 x 4 x 8 mm; there are 34 four-mm vents.
-    The low wire passage clips the baffle's end at narrower case widths.
-    The 0.2 mm join overlaps and locator/support intersections are unions.
-    The corrected side vents do not intersect the 16 mm USB window or its roof.
     """
     L, W, H = (p[n] for n in ("case_length", "case_width", "case_height"))
-    w, t, length = p["wall"], p["pcb_snap_t"], p["mh_snap_length"]
-    clear, engagement, gap = (p[n] for n in ("pcb_clearance", "snap_engagement", "pcb_top_gap"))
-    pw, pl = p["perfboard_width"], p["perfboard_length"]
-    wire_passage = 2 * 5 * max(0, min(12, W/2 - 28))
-    base = (L * W * H - (L - 2*w) * (W - 2*w) * (H - w)
-            + 2*(W-20)*(H-w-5) - 44*(H-w-12) - wire_passage
-            + 2*8*4*8 + 18*p["co2_width"]
-            - 34*4*w*(H-16) - w*(16*24 + 16*8/2))
-    front_depth = clear + engagement
-    rear_depth = max(-4.5 + pl/2, 10.16) + clear - (-4.5 + pl/2 - engagement)
-    locator_y = -4.5 - pl/2 + 0.6
-    support_overlap = max(0, min(locator_y + 2, -14) - max(locator_y, -18))
-    base += (-28*w*1.5 + 2*2.4*t*(8+pw+gap+2.2)
-             + 1.2*(front_depth**2 + rear_depth**2)
-             + 2*1.2*(2*11.6 - 8*support_overlap)
-             - 4*(3.6*(length+0.6) + t*0.6)*w
-             + 4*t*1.6*(7+gap+clear+engagement-w)
-             + 4*front_depth**2*1.6/2 + 4*math.pi*0.6**2*3)
-    lid = (L*W*w + 460.8
-           + 21*p["lid_snap_t"]*p["lid_snap_length"]
-           - 15*p["lid_snap_t"]*2
-           + 21*(p["lid_clearance"]+engagement)**2/2)
-    r, chamfer = p["outer_corner_radius"], p["print_edge_chamfer"]
-    # Four outside quarter-rounds, then a 45-degree inset of their perimeter.
-    # These remove material only; the lid seat and every internal fit stay put.
-    perimeter = 2*(L+W) - 8*r + 2*math.pi*r
-    edge_loss = perimeter*chamfer**2/2 - math.pi*chamfer**3/3
-    base -= 4*(1-math.pi/4)*r*r*H + edge_loss
-    lid -= 4*(1-math.pi/4)*r*r*w + edge_loss
+    w, clear, gap = p["wall"], p["pcb_clearance"], p["pcb_top_gap"]
+    engagement = p["snap_engagement"]
+    shield = p["perfboard_width"]
+    controller_bottom = 6 + (shield - 25.6)/2
+    r = p["outer_corner_radius"]
+    corner = 4 - math.pi
+    perimeter = 2*(L+W) - 2*corner*r
+
+    def bevel(depth):
+        return perimeter*depth**2/2 - math.pi*depth**3/3
+
+    outside = L*W - corner*r*r
+    inside = (L-2*w)*(W-2*w) - corner*(r-w)**2
+    # The full-width shell begins at the top of the plinth. Its 45° slope
+    # stops 0.2 mm outside the vertical plinth, whose first layer is relieved.
+    inset, height = 1.8, p["foot_height"]
+    sole = (L-2*inset)*(W-2*inset) - corner*(r-inset)**2
+    base = outside*(H-height) - inside*(H-w) - bevel(inset-0.2)
+    base += sole*height - (perimeter-2*math.pi*inset)*0.3**2/2 + math.pi*0.3**3/3
+    # Grilles, rounded USB port and two blind trapezoidal seats at the rim.
+    vent = 3.4*(H-14) - corner*1.6**2
+    base -= w*(33*vent + 11.6*14 - corner*4**2)
+    depth = engagement+0.3
+    base -= 2*15.2*depth*(0.4+depth)
+    # Straight shield groove and two blind-ended D1 grooves.
+    slot = 1.6 + 2*clear
+    base += 7.2*4.5*10.5 - slot*4.5*4.5
+    base += 2*(7.2*7.8*(controller_bottom+4.5) - slot*(5+clear)*4.5)
+    # Each MH saddle has an open notch for the pins. Remove only the part
+    # of the 3.6 mm deep board pocket outside that notch.
+    blank = (p["co2_width"]+w)*10.5 - 11.6*7
+    pocket = (20+2*clear)*(7.75+clear) - 11.6*(4.25+clear)
+    base += 2*(blank*5.6 - pocket*3.6)
+    lid = outside*w - bevel(p["print_edge_chamfer"]) - bevel(0.5)
+    bead = p["lid_clearance"] + engagement
+    lid += 2*16*3*w + 2*14*(5*w + bead*(0.4+bead))
+    lid += 5*4.5*(H-w-6-shield-gap)
+    lid += 2*5*5*(H-w-controller_bottom-25.6-gap)
     return base, lid
 
 
 DEFAULT_PARAMS = {name: values[2] for name, values in RANGES.items()} | {"wall": 2.4}
-DEFAULT = expected_volumes(DEFAULT_PARAMS)
+DEFAULT_PARAMS["case_height"] = 36.8
 
 
 def check_state(design):
@@ -81,102 +84,178 @@ def check_state(design):
     issues = [(f["name"], f["error"], f["warning"]) for f in design["timeline"]
               if f["error"] or f["warning"]]
     assert not issues, ({p["name"]: p["value"] for p in design["params"]}, issues)
+    assert len(design["sketches"]) == 4
     assert all(s["dof"] == 0 and s["status"] == "solved" for s in design["sketches"])
     bodies = {b["name"]: b for b in design["bodies"]}
     assert set(bodies) == {"Base", "Lid"}
     p = {p["name"]: p["value"] for p in design["params"]}
-    assert abs(p["rear_latch_x"] - (p["case_length"]/2 - 22.5)) < 0.002
-    # Worst independent endpoints, including the shorter MH floor-plane beam.
-    assert 1.5*RANGES["lid_snap_t"][1]*(RANGES["lid_clearance"][1]+RANGES["snap_engagement"][1])/(RANGES["lid_snap_length"][0]-5)**2 < 0.015
-    assert 1.5*RANGES["pcb_snap_t"][1]*(RANGES["pcb_clearance"][1]+RANGES["snap_engagement"][1])/RANGES["mh_snap_length"][0]**2 < 0.015
-    # Rear release window stays between the last antenna and first side vent.
-    assert p["rear_latch_x"] - 2 > 26
-    assert p["case_length"]/2 - 19 - (p["rear_latch_x"] + 2) >= 1.5 - 0.002
-    # The pitched USB roof remains 45 degrees and below the lid mating face.
-    assert p["wall"] + 35 < p["case_height"]
-    # Neither the PCB nor its taller insertion ramps can strike the lid plate.
-    assert p["wall"] + 8 + p["perfboard_width"] + p["pcb_top_gap"] + 2.2 < p["case_height"]
+    # Outer slots end on the straight walls. No cuts into the corner arcs.
+    assert p["case_width"]/2 - p["outer_corner_radius"] > 15 + 1.7
+    assert p["case_length"]/2 - p["outer_corner_radius"] > 22.9 + 5.8
+    assert p["wall"] - p["groove"] >= 1.7 - 0.002
+    assert p["case_height"] - (p["stack_z"] + 7) > 5
+    assert abs(p["case_height"] - (8.4 + p["perfboard_width"] + p["headroom"])) < 0.002
+    assert abs(p["board_slot"] - (1.6 + 2*p["pcb_clearance"])) < 0.002
+    assert abs(p["shield_front"] + 3.6 + 4.5 + p["perfboard_length"]/2) < 0.002
+    assert abs(p["shield_x"] - (p["stack_x"] - p["perfboard_z"] - 0.8)) < 0.002
     for name, expected_volume in zip(("Base", "Lid"), expected_volumes(p)):
         b = bodies[name]
         assert b["kernel"]["shells"] == 1
-        assert abs(b["volume_mm3"] - expected_volume) < expected_volume*0.0002, (name, p, b["volume_mm3"], expected_volume)
+        assert abs(b["volume_mm3"] - expected_volume) < expected_volume*0.00002, (name, p, b["volume_mm3"], expected_volume)
         dimensions = (p["case_length"], p["case_width"],
-                      p["case_height"] if name == "Base" else p["wall"]+p["lid_snap_length"])
+                      p["case_height"] if name == "Base" else lid_height(p))
         for axis, expected in enumerate(dimensions):
             assert abs(b["bbox"]["max"][axis] - b["bbox"]["min"][axis] - expected) < 0.002
         assert abs(b["bbox"]["min"][2]) < 0.002
     return bodies
 
 
+def lid_height(p):
+    # Extra headroom extends the stops past the 5 mm keys.
+    projection = p["case_height"]-p["wall"]-6-(p["perfboard_width"]+25.6)/2-p["pcb_top_gap"]
+    return p["wall"]+max(5, projection)
+
+
+CASE_SKETCHES = [f"Rim {kind} {side} profile" for kind in ("key", "seat") for side in (-1, 1)]
+
+
 def check_catches(p, sketches):
-    """Measure actual native sketch world points, not just parameter values."""
+    """Measure the 45 degree entry/exit ramps and the land in assembly space."""
     by_name = {s["name"]: s for s in sketches}
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            s = by_name[f"Lid ramp and undercut {sx} {sy} profile"]
-            tip = next(q["world"] for q in s["points"] if q["id"] == "p2")
-            assembled_y = -tip[1]
-            assert abs(assembled_y - sy*(p["case_width"]/2-p["wall"]+p["snap_engagement"])) < 0.002
-            assert abs(tip[2] - (p["wall"]+p["lid_snap_length"]-3)) < 0.002
-            expected_x = p["lid_x"] + (p["rear_latch_x"]-1.5 if (sx, sy) == (1, 1)
-                                      else -26 if sx == -1 else -16)
-            assert abs(tip[0] - expected_x) < 0.002
-    for sy in (-1, 1):
-        s = by_name[f"Stack PCB insertion ramp {sy} profile"]
-        tip = next(q["world"] for q in s["points"] if q["id"] == "p2")
-        assert abs(tip[1] - (-4.5+sy*(p["perfboard_length"]/2-p["snap_engagement"]))) < 0.002
-        assert abs(tip[2] - (p["wall"]+8+p["perfboard_width"]+p["pcb_top_gap"])) < 0.002
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            s = by_name[f"MH PCB flexure catch {sx} {sy} profile"]
-            tip = min((q["world"] for q in s["points"] if q["id"] != "origin"),
-                      key=lambda point: sx*point[0])
-            assert abs(tip[0] - (p["co2_x"]+sx*(10-p["snap_engagement"]))) < 0.002
-            assert abs(tip[2] - (7+p["pcb_top_gap"])) < 0.002
-    roof = by_name["USB pitched roof profile"]
-    roof_points = sorted(q["world"] for q in roof["points"] if q["id"] != "origin")
-    for actual, expected in zip(roof_points, (
-            [5, -p["case_width"]/2-1, p["wall"]+27],
-            [13, -p["case_width"]/2-1, p["wall"]+35],
-            [21, -p["case_width"]/2-1, p["wall"]+27])):
-        assert all(abs(a-e) < 0.002 for a, e in zip(actual, expected))
-    assert len(roof_points) == 3
+    wall = p["case_width"]/2 - p["wall"]
+    # No overlap between a reversed tab and the groove, even with end-guide play.
+    assert 2*abs(p["key_x"]) > 7 + 7.6 + p["lid_clearance"]
+    # The crest can move vertically by the 45° flank clearance before bearing.
+    play = p["groove"] - p["snap_engagement"]
+    assert abs(play - 0.3) < 0.002
+    assert play + p["pcb_top_gap"] < 4.5
+    for side in (-1, 1):
+        for kind in ("key", "seat"):
+            key = kind == "key"
+            sketch = by_name[f"Rim {kind} {side} profile"]
+            points = [q["world"] for q in sketch["points"] if q["id"] != "origin"]
+            assert len(points) == (8 if key else 4)
+            x = p["lid_x"]-15 if key else -15.6
+            assert all(abs(q[0]-x) < 0.002 for q in points)
+            actual = sorted((round(side*y-wall, 4), round(z-p["wall"] if key else p["case_height"]-z, 4))
+                            for _, y, z in points)
+            tip = p["snap_engagement"] + (0 if key else 0.3)
+            root = -p["lid_clearance"] if key else -1
+            expected = [(tip, 2.8), (tip, 3.2), (root, 2.8-tip+root), (root, 3.2+tip-root)]
+            if key:
+                expected.extend((y, z) for y in (root, root-p["wall"]) for z in (0, 5))
+            for a, e in zip(actual, sorted(expected)):
+                assert all(abs(i-j) < 0.002 for i, j in zip(a, e)), (kind, a, e)
 
 
-CATCH_SKETCHES = ([f"Lid ramp and undercut {x} {y} profile" for x in (-1, 1) for y in (-1, 1)]
-                  + [f"Stack PCB insertion ramp {y} profile" for y in (-1, 1)]
-                  + [f"MH PCB flexure catch {x} {y} profile" for x in (-1, 1) for y in (-1, 1)])
-CASE_SKETCHES = CATCH_SKETCHES + ["USB pitched roof profile"]
+def check_seats(name, triangles):
+    """Probe the centered STLs at the board interfaces in the default assembly."""
+    planes = [[t for t in triangles if t[i] == t[i+3] == t[i+6]] for i in range(3)]
+
+    def face(point, axis=2, sign=-1):
+        # Cast an axis-aligned ray from free space to the nearest planar face.
+        i, j = (axis+1) % 3, (axis+2) % 3
+        hits = []
+        for t in planes[axis]:
+            if (t[axis] - point[axis])*sign <= 0:
+                continue
+            x, y = point[i]-t[i], point[j]-t[j]
+            a, b = t[i+3]-t[i], t[j+3]-t[j]
+            c, d = t[i+6]-t[i], t[j+6]-t[j]
+            det = a*d - b*c
+            if det:
+                u, v = (x*d-y*c)/det, (a*y-b*x)/det
+                if min(u, v, 1-u-v) >= -1e-7:
+                    hits.append(t[axis])
+        assert hits, (name, point, axis)
+        return min(hits) if sign > 0 else max(hits)
+
+    def near(measured, expected):
+        assert abs(measured-expected) < 0.002, (name, measured, expected)
+
+    # X, Y, bottom Z, top Z of each bare board land.
+    lands = [(11.8, -20.1, 8.4, 34.4), (25.2, -18.6, 8.6, 34.2),
+             (25.2, 11.4, 8.6, 34.2), (-27, 4.5, 4.4, 6), (3.7, 20.5, 4.4, 6)]
+    if name == "Lid":
+        for x, y, _, top in lands[:3]:
+            near(39.2 - face((x, -y, 45)) - top, 0.25)
+        for side in (-1, 1):
+            near(face((-8, side*24, 12)), 7.4)
+            near(face((-8, side*28, 5.4), 1, -side), side*25.8)
+            near(face((side*35, 0, 12)), 5.4)
+            near(face((side*39, 0, 4), 0, -side), side*36.3)
+        for x, y, *_ in lands[3:]:
+            near(face((x, -y, 45)), 2.4)
+    if name == "Base":
+        for x, y, bottom, _ in lands:
+            near(face((x, y, 45)), bottom)
+        near(face((-18, -10, 45)), 2.4)
+        # Bed contact and tangent height of the step below the 45° transition.
+        bed = [t for t in planes[2] if abs(t[2]) < 0.002]
+        for axis, extent in enumerate((36.9, 25.9)):
+            near(max(abs(t[i]) for t in bed for i in range(axis, 9, 3)), extent)
+        near(face((37.3, 0, -1), 2, 1), 0.8)
+        for side in (-1, 1):
+            # External planes of the integral foot and full-width skirt.
+            near(face((side*41, 0, 0.5), 0, -side), side*37.2)
+            near(face((0, side*30, 0.5), 1, -side), side*26.2)
+            near(face((side*41, 0, 3), 0, -side), side*39)
+            near(face((0, side*30, 3), 1, -side), side*28)
+            for y in range(-15, 16, 5):
+                near(face((side*37.8, y, 20)), 6)
+                near(face((side*37.8, y, 20), 2, 1), 28.8)
+            for x in range(-25, 11 if side < 0 else 26, 5):
+                near(face((x, side*26.8, 20), 0, 1), x+1.7)
+                near(face((x, side*26.8, 20), 0, -1), x-1.7)
+            near(face((-8, 0, 33.8), 1, side), side*26.1)
+            near(face((-8, 0, 36), 1, side), side*25.6)
+            near(face((22.9, -26.8, 21.4), 0, side), 22.9+side*5.8)
+            near(face((22.9, -26.8, 21.4), 2, side), 21.4+side*7)
+            for x, y, bottom, _ in lands[:3]:
+                near(face((x, y, bottom+2), 0, side), x+side*1.15)
+            near(face((25.2, -3.6+15*side, 10), 1, side), -3.6+17.45*side)
+            for x, end in [(-26.25, -28.25), (3.75, 4.95)]:
+                y = 12.5+side*8
+                near(face((x, y, 5), 1, side), 12.5+side*10.35)
+                near(face((x, y, 5), 0, -1 if x < 0 else 1), end)
+                near(face((x, y, 45)), 4.4)
+                near(face((x, 12.5, 45)), 2.4)
+                near(face((x, 12.5+side*11, 45)), 8)
 
 
 def main():
     commands, inspections = [], []
+    expected = {name: values[2] for name, values in RANGES.items()}
     def inspect():
-        inspections.append(len(commands))
+        inspections.append((len(commands), expected.copy()))
         commands.append({"command": "document.inspect", "params": {"measure": True}})
         commands.extend({"command": "sketch.inspect", "params": {"sketch": n}} for n in CASE_SKETCHES)
     inspect()
+    commands.append({"command": "edit.checkpoint"})
     for name, values in RANGES.items():
         for value in values:
             commands.append({"command": "parameters.change", "params": {"name": name, "expression": f"{value} mm"}})
+            expected[name] = value
             inspect()
     scratch = ROOT / ".codex-tmp"
     scratch.mkdir(exist_ok=True)
     with TemporaryDirectory(prefix="room-sensor-check-", dir=scratch) as directory:
         script, output = Path(directory)/"walk.json", Path(directory)/"results.json"
         script.write_text(json.dumps({"commands": commands}))
-        result = subprocess.run(["solidcraft-cli", "run", str(script), "--in", str(HERE/"room_ambient_sensor.solidcraft"),
+        result = subprocess.run(["solidcraft-cli", "run", str(script), "--in", str(HERE/"room_ambient_sensor.sc"),
                                 "--results", "--json-out", str(output)], capture_output=True, text=True)
         assert result.returncode == 0, result.stderr
         results = json.loads(output.read_text())
     initial = {p["name"]: p["value"] for p in results[0]["params"]}
     assert all(abs(initial[name]-value) < 0.002 for name, value in DEFAULT_PARAMS.items())
-    for index in inspections:
+    for index, state in inspections:
         design = results[index]
+        values = {p["name"]: p["value"] for p in design["params"]}
+        assert all(abs(values[k] - v) < 0.002 for k, v in state.items())
         check_state(design)
-        check_catches({p["name"]: p["value"] for p in design["params"]},
+        check_catches(values,
                       results[index+1:index+1+len(CASE_SKETCHES)])
-    original, restored = check_state(results[0]), check_state(results[inspections[-1]])
+    original, restored = check_state(results[0]), check_state(results[inspections[-1][0]])
     for name in original:
         assert abs(original[name]["volume_mm3"] - restored[name]["volume_mm3"]) < 0.01
         path = ROOT/"exports/room_ambient_sensor"/f"{name.lower()}.stl"
@@ -184,15 +263,16 @@ def main():
         assert abs(mesh["mesh_volume_mm3"]-original[name]["volume_mm3"]) < original[name]["volume_mm3"]*0.0002
         data = path.read_bytes()
         points = [struct.unpack_from("<12f", data, 84+50*i)[3:] for i in range(mesh["triangles"])]
+        check_seats(name, points)
         for axis in range(3):
             coords = [row[j] for row in points for j in range(axis, 9, 3)]
-            expected = (DEFAULT_PARAMS["case_length"], DEFAULT_PARAMS["case_width"],
+            extent = (DEFAULT_PARAMS["case_length"], DEFAULT_PARAMS["case_width"],
                         DEFAULT_PARAMS["case_height"] if name == "Base"
-                        else DEFAULT_PARAMS["wall"]+DEFAULT_PARAMS["lid_snap_length"])[axis]
-            assert abs(max(coords)-min(coords)-expected) < 0.002
+                        else lid_height(DEFAULT_PARAMS))[axis]
+            assert abs(max(coords)-min(coords)-extent) < 0.002
             assert abs((max(coords)+min(coords))/2 if axis < 2 else min(coords)) < 0.002
     print(f"PASS: native reload; {len(RANGES)} endpoint walks restored; healthy timeline, constrained sketches, 2 solids")
-    print("PASS: independent union volumes, actual catch/USB roof geometry and centered manifold STL print poses")
+    print("PASS: independent union volumes, board slots, lid gaps, rim detents and USB opening and centered manifold STL print poses")
 
 
 if __name__ == "__main__":

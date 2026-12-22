@@ -1,6 +1,6 @@
 # Two-piece plant support — 174 mm pot
 
-`plant_support_174.solidcraft` is the editable, authoritative native design.
+`plant_support_174.sc` is the editable, authoritative native design.
 It contains two instances of the same half, rotated 180° around Z. Four sloping
 struts connect the pot collar to a centred stem ring. Both rings split together,
 so installation does not require threading the plant through a closed ring.

@@ -1,6 +1,6 @@
 # Sliding AUER Eurobox cupboard assembly
 
-Editable source: **`cupboard_slide.solidcraft`**, now containing independently constructed native Eurobox geometry rather than imported GrabCAD solids. The older `cupboard.solidcraft` and backups remain private, ignored legacy files; they are not the current design.
+Editable source: **`cupboard_slide.sc`**, now containing independently constructed native Eurobox geometry rather than imported GrabCAD solids. The older `cupboard.sc` and backups remain private, ignored legacy files; they are not the current design.
 
 ## Current design
 
@@ -34,7 +34,7 @@ All support ribs, including the upper three levels, use the frame's wood color (
 
 The [independent crate model](../auer_euroboxes/README.md) uses published nominal AUER envelope/interior-footprint dimensions plus explicit assumptions for feet, bearing surfaces, walls, rim, ribs and blind grip recesses. It is not traced or converted from the third-party models. The saved assembly contains only native box, move and body-transfer features; all six imported base features, their dependent placements/transfers and the 30 old crate components were removed.
 
-The current `cupboard_slide.solidcraft` no longer embeds downloaded CAD and is no longer Git-ignored. This does not establish blanket product-design/trademark clearance. Keep the original `cupboard.solidcraft`, restricted STEP/PDF downloads, backups and temporary baselines private and ignored.
+The current `cupboard_slide.sc` no longer embeds downloaded CAD and is no longer Git-ignored. This does not establish blanket product-design/trademark clearance. Keep the original `cupboard.sc`, restricted STEP/PDF downloads, backups and temporary baselines private and ignored.
 
 Ignored exports: `exports/eurobox_cupboard/cupboard_timber_slide.stl` excludes crates; `exports/eurobox_cupboard/cupboard_slide.stl` includes the native crates. These are assembled geometry references, not recommendations to print or fabricate the rack in one piece. Half-lap inspection/checkpoint evidence is disposable under `.codex-tmp/half-lap-decc0bfc/`.
 
@@ -54,6 +54,6 @@ Current mesh checks: six standalone crate STLs are closed connected manifold she
 
 The [small-runner plan and cut list](../../docs/eurobox-cupboard-small-runners-plan.md) and [timber-priced BOM](../../docs/eurobox-cupboard-small-runners-bom.csv) describe a separate twelve-level variant: **72 pine 20 × 20 mm runners**, 36 native simplified Eurobox references, and the unchanged **1124 × 420 × 2000 mm** frame with 16 half-laps. The existing version and documentation above remain unchanged.
 
-Variant native source: `models/eurobox_cupboard/cupboard_small_runners.solidcraft`; generated timber-only export: `exports/eurobox_cupboard/cupboard_timber_small_runners.stl` (untracked). The [plan's CAD verification section](../../docs/eurobox-cupboard-small-runners-plan.md#cad-verification) records saved-native reload, parameter-range, geometry, interference, view and STL checks. These establish CAD consistency, not physical fit, structural capacity or construction readiness.
+Variant native source: `models/eurobox_cupboard/cupboard_small_runners.sc`; generated timber-only export: `exports/eurobox_cupboard/cupboard_timber_small_runners.stl` (untracked). The [plan's CAD verification section](../../docs/eurobox-cupboard-small-runners-plan.md#cad-verification) records saved-native reload, parameter-range, geometry, interference, view and STL checks. These establish CAD consistency, not physical fit, structural capacity or construction readiness.
 
 Timber subtotal is **€193.80**, **€42.30 above** the original. Bay width is restricted to **312–316 mm**, default 316: the simplified crate's 280 mm-wide bearing floor has only **2 mm nominal bearing overlap per side** at default (4 mm at 312 mm); 320 mm would leave zero overlap. Real-crate bearing and sliding fit must be checked. Runner fasteners and pilot spacing require a new connection design for 20 mm stock, with hardware quantities/prices unresolved. Loaded capacity and rated wall bracing against both racking and tipping also remain unverified; this variant is not construction-ready.

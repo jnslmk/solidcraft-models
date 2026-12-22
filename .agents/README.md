@@ -1,6 +1,6 @@
 # Official SolidCraft skills
 
-The four packages in `skills/` are unmodified copies from
+The four `solidcraft-*` packages in `skills/` are unmodified copies from
 [SolidCraft](https://github.com/tangency-labs/solidcraft), tag **v0.21.0**, resolved
 commit **65d288227ee212bb8633b173c6a0a125cafd0501**. They match the installed
 `solidcraft-cli 0.21.0`.
@@ -10,7 +10,11 @@ Downloaded archive: <https://codeload.github.com/tangency-labs/solidcraft/tar.gz
 (SHA-256 `b80471a1ee2270365dc8a8d3257499d41c998db9cbbc4c4a092eb083d66aee69`).
 The packages contain 15 upstream files, including all references, checking
 helpers, helper tests and the design-test template. `scripts/run.py` retains its
-upstream executable bit. This is the sole project-local installation.
+upstream executable bit. This is the sole project-local installation of the official skills.
+
+The repository maintains [industrial-design](skills/industrial-design/SKILL.md)
+and [model-preview](skills/model-preview/SKILL.md) separately. The update below
+leaves both in place.
 
 The upstream `LICENSE-MIT`, `LICENSE-APACHE` and `NOTICE` are preserved beside the
 packages in `skills/`; SolidCraft contributors license this material under MIT

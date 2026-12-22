@@ -1,6 +1,6 @@
 # Native Eurobox layout model
 
-**`eurobox.solidcraft`** is the editable native source: one connected solid with 20 named primitive features, no imported BREP or mesh. It is an independently constructed Euro-format layout approximation, **not a tracing, conversion or exact reconstruction of the GrabCAD models**. The cupboard embeds native copies of this construction rather than STEP references. No creation generator is maintained; edit the saved native parameters/timeline.
+**`eurobox.sc`** is the editable native source: one connected solid with 20 named primitive features, no imported BREP or mesh. It is an independently constructed Euro-format layout approximation, **not a tracing, conversion or exact reconstruction of the GrabCAD models**. The cupboard embeds native copies of this construction rather than STEP references. No creation generator is maintained; edit the saved native parameters/timeline.
 
 ## Dimensions and parameters
 

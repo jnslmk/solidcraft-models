@@ -2,28 +2,30 @@
 
 ## Source and layout
 
-- The editable native `.solidcraft` design is authoritative; exports are deliverables, not source.
+- The editable native `.sc` design is authoritative; exports are deliverables, not source.
 - Keep designs in `models/<snake_case_family>/`. Add a family README when adding a real model, documenting purpose, driving parameters and ranges, fixed/mating interfaces, tolerances, material, and print pose.
 - Keep generated exports in `exports/<family>/`; they are untracked. Keep durable general documentation and research in `docs/`.
 - Add scripts alongside a model only for intentional reproducible generators or checks. State whether a generator creates or edits a design; avoid a second, drifting definition of an existing native model.
 - The official checking skill also supports plain JSON saved designs for readable diffs. Distinguish a saved design from a command script; do not rename formats blindly or replace native source with a partial script.
 - Put disposable experiments, recovery copies, and inspection screenshots under ignored `.codex-tmp/<task>/`, creating the directory on use. Publish images only when requested.
 
-## Load the applicable official skills
+## Load the applicable skills
 
 Read these project-local instructions before the corresponding work:
 
+- **Design or critique a physical product or part:** use the repo-owned `.agents/skills/industrial-design/SKILL.md` for concepts, form, materials, usability and service. Pair it with the relevant SolidCraft skills when modeling.
 - **Create a part or new geometry:** `.agents/skills/solidcraft-modeling/SKILL.md`.
 - **Resize, repair, or extend an existing design:** `.agents/skills/solidcraft-editing/SKILL.md`; follow its pointer to modeling command references as needed.
 - **Create, change, or port any design:** also `.agents/skills/solidcraft-checking/SKILL.md` for constraint, parameter-range, and saved-design checks.
 - **Assemblies, joints, or motion:** also `.agents/skills/solidcraft-mechanisms/SKILL.md`.
+- **Show a model in 3D:** `.agents/skills/model-preview/SKILL.md` (repo-owned, not vendored).
 
-These are the official v0.21.0 skill trees. Their optional Python helpers and external comparison dependencies are not baseline project requirements; use them when the task warrants them.
+The four `solidcraft-*` trees are the official v0.21.0 skills. Their optional Python helpers and external comparison dependencies are not baseline project requirements; use them when the task warrants them.
 
 ## Connect and preserve the working design
 
 1. Before connecting or troubleshooting control, read `docs/solidcraft-control-research.md`. Match documentation and tool schemas to the installed release.
-   - To open a native model in the desktop, invoke `solidcraft /absolute/path/to/model.solidcraft` directly. Avoid `xdg-open`: this workstation's file association opens these files in a browser. Reuse the running desktop/control bridge and preserve dirty work; keep an explicitly requested desktop session running after the agent finishes.
+   - To open a native model in the desktop, invoke `solidcraft /absolute/path/to/model.sc` directly. Avoid `xdg-open`: this workstation's file association opens these files in a browser. Reuse the running desktop/control bridge and preserve dirty work; keep an explicitly requested desktop session running after the agent finishes.
 2. For interactive work, use the MCP connection bridged to the user's desktop design. In v0.21.0, bare `solidcraft-cli mcp` creates a separate headless session; it does not edit the visible document.
 3. Inspect the active design, saved path, dirty state, parameters, timeline, sketches, and baseline measurements before mutation. If the target is ambiguous, resolve it first. Ask before opening another design over dirty desktop work.
 4. Preserve pre-existing file changes and unsaved work. Before mutation, take `edit.checkpoint` in its own call; preserve a recoverable on-disk baseline under `.codex-tmp/<task>/` when needed. Never reset, restore, or overwrite unrelated user work.
@@ -54,5 +56,6 @@ Discover actual commands and argument schemas through the connected tools instea
 5. Inspect an isometric view plus orthographic, interior, or section views needed to expose the changed geometry. Screenshots complement numerical checks, not replace them.
 6. Save the agreed design to its intended path, with overwrite authorization established. Verify the persisted design by reload and repeat relevant checks. If reopening would discard unsaved user state, keep that session intact and inspect a saved copy in an independent CLI session instead.
 7. Export **STL** by default; export STEP when requested. Retain the editable design, verify exports correspond to the saved geometry, and report paths, checks, tolerances, and any untested physical-fit assumptions.
+8. **Show every created or changed model in 3D** before the final reply: build and render the inline viewer with the model-preview skill, from the saved design.
 
 Keep undecided design work identifiable. Commit or push only when requested; no deployment or automatic-push policy is inherited from sibling repositories.

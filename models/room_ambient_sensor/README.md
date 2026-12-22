@@ -1,105 +1,109 @@
 # Room ambient sensor enclosure
 
-Compact side-ventilated **108 × 74 × 44.4 mm assembled** tabletop enclosure for a Wemos D1 mini, its existing perfboard/upright DHT22 assembly, attached SGP41 breakout, and separate MH-Z19B. Material: unfilled **PETG**. This is an indoor, non-weatherproof enclosure, not a certified sensor housing.
+**78 × 56 × 39.2 mm closed, including the inset foot.** This warm off-white PETG case is for a stationary indoor desk sensor. The controller assembly drops in on edge. The separate MH-Z19B lies across the rear with its white terminal facing right. Both parts print exterior down.
 
-## Files and researched hardware
+| Measure | Rounded predecessor | Inset foot |
+|---|---:|---:|
+| Closed size, mm | 108 × 74 × 44.4 | 78 × 56 × 39.2 |
+| Rectangular footprint, mm² | 7,992 | 4,368 |
+| Bounding volume, cm³ | 354.84 | 171.23 |
+| Combined CAD solid volume, cm³ | 63.86 | 36.62 |
+| Projected vent area, mm² | 3,653 | 2,486 |
 
-- Authoritative editable source: [`room_ambient_sensor.solidcraft`](room_ambient_sensor.solidcraft). Native named parameters and timeline features; no alternate generator.
-- Populated native assembly: [`room_ambient_sensor_assembly.solidcraft`](room_ambient_sensor_assembly.solidcraft), with installed hardware references and inspection views; **not a printable assembly export**.
-- The case-only file is authoritative for printing. The populated assembly is a fit reference and must have matching case geometry before using it to assess fit.
-- Printable parts: [`../../exports/room_ambient_sensor/base.stl`](../../exports/room_ambient_sensor/base.stl) and [`lid.stl`](../../exports/room_ambient_sensor/lid.stl). Generated exports are intentionally untracked. Both are centered independently in XY, with minimum Z=0; regenerate after editing the case.
-- Cited controller/DHT research: [`../../docs/room-sensor-board-research.md`](../../docs/room-sensor-board-research.md).
-- Cited gas-sensor research: [`../../docs/room-sensor-gas-research.md`](../../docs/room-sensor-gas-research.md).
+The closed envelope excludes the projecting plug and cable. Its volume falls **51.7%** and desk area falls **45.3%**. The comparison uses the rounded drop-in design, with saved file hashes starting `0c087d9743cc` and `4f108bb74f2a`. These are practical limits for this reference layout. The hand-built stack and jumper positions still need measurement.
 
-| Component | Published dimensions used, mm | What remains uncertain |
+## Files
+
+- Edit and print from [room_ambient_sensor.sc](room_ambient_sensor.sc). It contains two native bodies, with the lid inverted beside the base.
+- Inspect [room_ambient_sensor_assembly.sc](room_ambient_sensor_assembly.sc) with the lid hidden to see the electronics. It has a grounded base and eight as-built rigid joints. The enclosure is an independent snapshot. Apply edits to both documents before assessing fit.
+- The [base STL](../../exports/room_ambient_sensor/base.stl) and [lid STL](../../exports/room_ambient_sensor/lid.stl) are untracked. Export each body separately at fine quality. Center each in XY and retain Z minimum zero. The native lid center is at X = case length + 20 mm. Print the matched pair.
+
+## What limits the size
+
+Use the USB side as the front (−Y), with X to the right and Z up. The original controller, perfboard, DHT22 carrier and SGP41 keep their relative positions and the −90° turn about Y. Their common datum is [26, −3.6, 21.4] mm. Rotating this stack flat would put its roughly 57 mm span upright before floor and lid allowances. Keeping the MH in its previous side bay would add a 24.4 mm saddle beside that span, before wiring or walls. Turning just the MH −90° about Z uses the space behind the DHT instead.
+
+- **Length, 78 mm.** The 40 mm DHT carrier reaches X = −29. Four 1.2 mm leads turn around it at X = −35, leaving 1 mm to the left inner wall. On the right, the port ends at X = 28.7, just 0.3 mm before the R10 corner starts. A shorter shell would put the opening on the curve or crowd the wire turn.
+- **Depth, 56 mm.** The front controller support reaches Y = −23.5 and the receptacle reaches −23.7. The rear saddle reaches +24.7. Inner walls are at ±25.6. The shield ends 1.35 mm ahead of the white terminal at defaults, or 0.65 mm after taking up both 0.35 mm pocket clearances. At the 29.5 mm shield limit that residual drops to 0.15 mm. Verify this corner before printing for a longer board.
+- **Height, 39.2 mm.** A 2.4 mm floor, 6 mm support, 26 mm shield, 2.4 mm headroom and 2.4 mm lid set the height. The lowest jumper exits at Z = 17.59 above the MH housings at 14.5, allowing a 3.09 mm quarter turn. Lowering the stack tightens this bend. The rim follows changes in shield width and headroom.
+- **Desk contact.** The sole occupies the first 0.8 mm of the floor. A 1.8 mm inset follows the rounded footprint. A 0.3 mm bed bevel leaves a continuous 73.8 × 51.8 mm R7.9 contact face. A 0.2 mm ledge and 1.6 mm 45° slope carry the wall out to full width. There is no separate pad, hollow bridge or extra height.
+
+## Hardware and fit assumptions
+
+See the [controller and DHT research](../../docs/room-sensor-board-research.md) and [gas sensor research](../../docs/room-sensor-gas-research.md) for sources, photos and remaining uncertainties. The rigid reference volumes match the rounded design. The wire routes changed.
+
+| Hardware | Reference used, mm | Check on the actual unit |
 |---|---|---|
-| Wemos D1 mini | Official PCB 34.2 × 25.6 | Mini-format identification is a photo inference. Clone, USB version and tall headers are not measured. Not for the 68.6 × 53.4 Uno-format D1 R2. |
-| Connected prototyping shield | Default PCB **28.5 × 26**, 2.54 grid | **[INFERENCE]** Close-up resembles the standard D1 mini prototyping shield; seller size is not a measurement of this clone or its hand assembly. |
-| DHT22 / AM2302 | Common white body 15.1 × 25 × 7.7; example breakout PCBs 37 × 16 or 40 × 23 | Default carrier height 40; exact breakout, mounting height and solder protrusions are unknown. |
-| MH-Z19B | Nominal 33 × 20 × 9; Winsen terminal-equipped drawing **39.30 ±0.30 overall length** | Upright jumper housings and lead bends are additional. The white terminal is included even when unused. |
-| SGP41 | Sensor package 2.44 × 2.44 × 0.85; generic breakout example 13 × 10.5 | Package is not the board. Reference geometry places the sensor on the underside of the blue four-pin breakout; dimensions, hole and actual air clearance remain photographic estimates. |
+| Wemos D1 mini | 34.2 × 25.6 × 1.6 PCB | Confirm mini format, header heights, USB variant and solder tails. |
+| Attached prototype shield | 28.5 × 26 × 1.6, pitch 2.54 | Photographic estimate. Check edge lands and spacing to the D1. |
+| DHT22 | 25 × 15.1 × 7.7 body on 40 × 16 carrier | Carrier length, header and grille position depend on the breakout. |
+| SGP41 | 13 × 10.5 carrier, 2.44 × 2.44 × 0.85 package | The sensing face toward the shield is inferred. |
+| MH-Z19B | 32.5 × 20 PCB, 39.30 ±0.30 overall with white terminal | Pins, solder, unused socket and upright jumper housings need separate space. |
 
-**Fit is provisional, not measured from the photograph.** Check the actual intact assembly and wiring in the populated native model before a full print. Online component drawings cannot establish the custom stack, solder clearances or loose wire geometry.
+**Wiring is the largest uncertainty.** The inherited second perfboard jumper housing passed through the SGP41 board. The fit study places that estimated housing on free 2.54 mm grid holes at local Y = −8.89 and local X = +1.27 and +3.81, beside the first pair at Y = −13.97. No sensor moves relative to its board. Verify the real exits, pin mapping and slack before using this layout. These positions are mechanical assumptions, not instructions to rewire or desolder the unit. A different fixed exit may require revising the route or enlarging the case.
 
-## Layout and mounting
+All four leads turn around the left end. The short pair runs to the left MH pins, and the upper pair continues across to the right pins. Approximate centerline runs between housings are 74, 74, 103 and 102 mm. The brown drop uses a smooth spline to leave space for the horizontal turn. Measured cable shape, insulation stiffness and service slack take priority over these illustrative runs. Keep spare wire off the lid stops and diffusion windows.
 
-The case is **108 × 74 × 42 mm** externally; with the 2.4 mm lid the closed height is **44.4 mm**. Coordinates refer to the native base: X left/right, Y front/rear, and Z upward. The floor occupies Z=0–2.4; inner walls are at **X=±51.6, Y=±34.6**. The case-only source is authoritative and keeps the lid beside the base for editing/export; the populated assembly is a fit reference, not a printable assembly export.
+### Supports, port and closure
 
-The intact Wemos/perfboard/DHT22/SGP41 stack remains rotated onto its edge, −90° about Y, at **[16.2, 0, 23.4]**. No sensor or board detachment/desoldering is assumed. The highest default hardware is at Z=36.4, leaving **5.6 mm headroom** to the lid underside at Z=42. At the 28 mm perfboard-width endpoint the highest PCB is Z=38.4, leaving 3.6 mm. These are modeled clearances, not proof that a particular hand-built assembly fits.
+- The D1 seats at Z = 8.6 in two blind-ended slots. A third, open slot holds the shield at 8.4. The 4.5 mm deep slots are 2.30 mm wide for 1.6 mm boards. Three short solid lid stops leave 0.25 mm above the bare lands. Adding 0.30 mm latch play gives 0.55 mm possible lift before loading the closure, well below slot depth. Check solder on both edges.
+- Two saddles locate the MH in a 33.2 × 20.7 mm pocket at Z = 4.4. The 3.6 mm lips and 11.6 mm reliefs clear the pins and terminal. Modeled pin tails clear the floor by 1.5 mm. The lid does not retain this module. Keep it upright with slack leads. Inversion, carrying by the cable or stiff wiring can unseat it.
+- The R4 port measures 11.6 × 14 mm centered at X = 22.9 and Z = 21.4. A 7 × 10 × 14 mm overmould and Ø4 lead clear the rounded corners, including 0.4 mm lateral travel and 0.7 mm vertical lift. The receptacle is 1.9 mm inside the inner wall. Check the actual plug shoulder and leave room for a relaxed external bend. There is no strain relief.
+- The lid has a 1.4 mm print bevel and a 0.5 mm underside reveal with 1.9 mm bearing land. The mating walls follow R10 outside and R7.6 inside. Leave board seats, stop faces and latch lands square. The two 14 × 2.4 × 5 mm tabs and 15.2 mm blind seats center at X = −8, 3 mm down from the rim. Reversing the lid separates the tab and groove centers by 16 mm, so the beads miss the seats even with guide play.
+- Each 45° bead projects 0.50 mm across a 0.30 mm guide gap. The wall spreads 0.20 mm at peak insertion and release. A 0.50 mm groove leaves 1.90 mm wall stock and 0.30 mm seated clearance. The wall supplies the compliance. Test the empty lid first.
 
-- The two controller supports are **8 × 4 × 8 mm**, with tops at Z=10.4 under the perfboard. The redundant long guide rails are removed. The stack's two end catches retain its bare upper PCB edge; release them away from the PCB in ±Y.
-- The MH-Z19B centre follows `co2_x=case_length/2−wall−17 mm` (**34.6 mm** default). Its two ledges support the PCB at Z=5.4, centred at Y=−13.4 and +6.6. Four outward-releasable catches act on the exposed PCB end lands, not the gold chamber or white terminal. Each floor-plane beam has **12 mm free length**, 1.2 mm width, **1.8 mm lateral relief on both sides**, and the floor's 2.4 mm thickness. The beams are left integral with the floor by final U-shaped relief cuts; they are not cut away and rejoined. The catch feet overlap the intact floor by 1 mm before those cuts, avoiding the coplanar beam-join failure at the widest case setting.
-- Four lid tongues retain the solid 2.4 mm plate. They project 22 mm in print pose, with 0.35 mm beam/wall clearance and 0.7 mm hook engagement. The rear positive-X latch follows `rear_latch_x=case_length/2−22.5 mm` (**31.5 mm** default); release the hooks through the outside windows before lifting. Snap fit depends on actual board thickness, clear solder/component-free lands, printer calibration and PETG behavior.
-- Four jumper wires connect the modeled modules. Red/Brown pass through the baffle's front carrier opening at Y≈−10.2 and around the DHT's left end before reaching the rear; they do not pass through its PCB. Rear lanes are `Y=case_width/2−6.5 mm` (**30.5 mm**) for Red/Brown and `Y=case_width/2−5 mm` (**32 mm**) for Orange/Yellow, clear of the USB opening and lid tongues. Actual leads may need rerouting or shortening; no desoldering is assumed. Wire colours do not establish electrical pin mapping.
-- The USB opening is at the front: rectangular portion **X=5…21, Z=5.4…29.4 mm**, with a 45° pitched roof reaching **Z=37.4 mm**. The modeled overmould passes through it; check the actual plug and cable bend. This is not a strain-relief clamp. Remove the lid for unrestricted reset/connector access.
-- Ventilation comprises **20 end-wall slots, eight front/rear side-group slots, and six antenna-end slots**. Openings are 4 mm wide, extending from Z=6 to Z=32 at defaults. The thermal baffle remains at X=−26…−24, with a 22 mm-wide, top-entry DHT opening above Z=9.4. Keep the SGP sensing face, DHT grille, and MH sampling openings exposed; leave at least 3 mm local sensing-face clearance and roughly 10 mm outside the case.
-- **RF tradeoff:** the tighter layout brings the metal MH chamber to approximately **11.6 mm from the modeled antenna trace**, so the former general 15 mm metal reservation is not retained. The new jumper routes remain at least 15.25 mm from that trace in the default fit proof. Actual Wi-Fi performance must be checked with the real hardware; this enclosure is not an RF qualification.
+### Compliance and stability estimates
 
-Component dimensions and identities remain provisional where noted above: the controller format is inferred from photographs, the connected shield and sensor carriers are not measured, and wire bends are only reference geometry. Measure the actual intact assembly and check the populated native model before committing to a full print. Preserve local air access to each sensing face and avoid placing the enclosure tight against a wall.
+The shorter rim will probably feel firmer even with less engagement. A fixed-ended rectangular strip model with a point load at the tab center gives peak surface strain of about **0.26%** for 0.20 mm travel, versus 0.17% for the previous 0.30 mm travel. Using the full header above the vents gives about **1.9×** the old force at equal modulus. For reproduction, take the distances from the load to the tangent ends as a = 21 and b = 37 mm (previously 32 and 52), thickness t = 2.4 and header height h = 8 mm (previously 9). With L = a + b, strain is 1.5 t L δ / (a² b) and force scales with h t³ L³ δ / (a b)³. The broad bead, grooves, flexible corners, printed layers and vent webs depart from this idealization. This estimate cannot predict release force or fatigue life. Try 0.15 mm engagement if tight and regenerate both parts.
 
-### Edge finishing
+For a provisional cable test, assume a flat desk, a light 35 g shell with its center biased 2 mm forward and no restoring weight from electronics. The front contact edge at Y = −25.9 gives **8.21 N·mm** restoring moment. Applying 0.10 N outward at Z = 21.4 and 0.10 N downward at Y = −70.1 produces **6.56 N·mm** about that edge. The cable line at X = 22.9 is within the straight part of the footprint. That load stays inside the support area. A larger tug can tip or slide the unit. Test the actual cable on the intended desk and check all corners for rocking after cooling.
 
-Both native sources have matching **1.5 mm outside vertical corner fillets** on the base and lid, plus **0.4 mm × 45° chamfers** around their exterior build-plate perimeters. The lid's chamfer is on its upper exterior face when assembled. These are four named, editable timeline features, driven by `outer_corner_radius` and `print_edge_chamfer`.
+### Air exchange
 
-The rounds soften handling corners; the chamfers provide a small first-layer edge allowance. Both treatments remove material only. The upper base rim/lid seating planes, registration features, snap hooks and flexures, board supports, USB opening, and vents remain unchanged. No internal rounds were added at flexure roots or close-fitting electronics interfaces. The straight wall remains 2.4 mm thick; the maximum 2 mm outside corner radius stays within that wall's corner stock. Print calibration and physical fit remain untested.
+Seven vertical vents at each end, eight at the front and eleven at the rear use 5 mm pitch, 3.4 × 22.8 mm openings, R1.6 ends and 1.6 mm webs. Projected free area decreases by about 32%. The DHT grille faces the front slots. The nearest modeled lead clears its body by about 3.45 mm. The SGP sensing face has 3.65 mm toward the shield at defaults. Both MH windows have a clear 3 mm outward path in the model. A jumper curves close beside the upper window, so keep it off the face. The metal chamber is over 21 mm from the modeled antenna along X.
 
-## Editable parameters and clearances
+Allow about 10 mm outside the vents. Air the prints before loading gas sensors. Keep adhesives, solvent residue and direct sunlight away. Compare enclosed and open-air readings after warm-up under typical Wi-Fi load. Check temperature bias from the nearby chamber, VOC baseline, air exchange and RF reception on actual hardware.
 
-All lengths are millimetres. These are independent documented ranges, not input validation. Values outside them are not covered by this design contract.
+## Editable parameters
 
-| Parameter | Default | Range | Notes |
+All lengths are in mm. Ranges were checked independently at both endpoints and back to the default. Combined extremes require another fit check. Keep wall, floor and lid thickness at 2.4. The native `case_height` now follows `headroom` and `perfboard_width`.
+
+| Parameter | Default | Range | Drives |
 |---|---:|---:|---|
-| `case_length` | 108 | 108–116 | External X dimension; rear latch derives from `case_length/2−22.5`. |
-| `case_width` | 74 | 74–82 | External Y dimension. |
-| `case_height` | 42 | 42–46 | Base height; closed height is 2.4 mm greater. |
-| `mh_snap_length` | 12 | 12–14 | MH-Z19B PCB catch beam length. |
-| `pcb_snap_t` | 1.2 | 1.0–1.2 | PCB catch beam thickness. |
-| `snap_engagement` | 0.7 | 0.5–0.7 | Hook engagement; affects required insertion deflection. |
-| `pcb_clearance` | 0.35 | 0.25–0.4 | PCB fit clearance. |
-| `lid_clearance` | 0.35 | 0.25–0.60 | Per-side lid tongue/registration clearance. |
-| `co2_width` | 23 | 22–26 | MH support ledge length; catches follow the actual 20 mm PCB. |
-| `perfboard_width` | 26 | 26–28 | Installed PCB height; stack datum and catches follow it. |
-| `perfboard_length` | 28.5 | 28.5–30.5 | Stack end-catch alignment. |
-| `perfboard_z` | 13.4 | 12.5–14 | Local photographed-flat stack separation. |
-| `lid_snap_t` | 1.2 | 1.0–1.4 | Lid tongue thickness. |
-| `lid_snap_length` | 22 | 20–24 | Tongue projection and mating release-window elevation. |
-| `pcb_top_gap` | 0.25 | 0.15–0.40 | Gap above the PCB to the retaining hook. |
-| `outer_corner_radius` | 1.5 | 1–2 | Outside vertical corner fillets on both printable parts. |
-| `print_edge_chamfer` | 0.4 | 0.2–0.6 | Exterior build-plate perimeter, 45°; does not change the lid seat. |
-| `dht_carrier_height` | 40 | 37–40 | Assembly-only provisional carrier estimate. |
+| `case_length` | 78 | 78–86 | Shell, sole, guides and left wire lane |
+| `case_width` | 56 | 56–62 | Shell, sole, rim seats and port wall |
+| `headroom` | 2.4 | 2.4–6.4 | Base height, stop lengths and vents |
+| `foot_height` | 0.8 | 0.6–1.0 | Upright part of inset within the floor |
+| `snap_engagement` | 0.20 | 0.15–0.25 | Radial overlap on each wall |
+| `lid_clearance` | 0.30 | 0.25–0.40 | Guide gap and bead projection |
+| `pcb_clearance` | 0.35 | 0.25–0.40 | Per-side PCB fit |
+| `pcb_top_gap` | 0.25 | 0.15–0.40 | Vertical stop clearance |
+| `co2_width` | 22 | 22–22.6 | Saddle span before adding wall thickness |
+| `perfboard_width` | 26 | 26–28 | Installed height, stack center and USB height |
+| `perfboard_length` | 28.5 | 28.5–29.5 | Shield slot and lid stop position |
+| `perfboard_z` | 13.4 | 12.5–14 | Spacing within the intact stack |
+| `outer_corner_radius` | 10 | 9–10 | Shared outer corners, interior and sole |
+| `print_edge_chamfer` | 1.4 | 1–1.5 | Lid bed bevel |
+| `dht_carrier_height` | 40 | 37–40 | Assembly-only carrier estimate |
 
-`wall=2.4 mm` is fixed. The controller stack stays in place as the case changes; the MH bay, its mounts and connecting wire endpoints follow `co2_x`. The assembly has nine components and eight as-built rigid joints; its case components are an editable fit snapshot, not linked external parts.
+## Printing and service
 
-For the floor beams, **ε ≈ 1.5·t·δ/L²** gives **1.3125%** at defaults and **1.375%** at the worst independent range combination. These are geometric estimates only, not PETG fatigue, creep, layer-bond or repeated-use qualification. Print a small beam/hook coupon and measure the bare PCB lands before fitting electronics. Do not force a board into a catch or leave a flexure preloaded.
-
-## Print and use
-
-- Print one base and one lid separately in **PETG**, each in its existing native print pose with its flat exterior face on the build plate at Z=0. The parts are separate; do not export the populated assembly as a print. Confirm orientation, bounds, clearances, and snap details in the slicer against the current native source and regenerated exports.
-- No support strategy or slicer settings are certified here. Inspect the vents, pitched USB roof, snap features and internal supports in the slicer; use only locally removable support if required and keep support/brim material out of fit and sensing interfaces.
-- This is an indoor, non-weatherproof housing. Keep sampling openings clear, allow ambient air to reach the vents and sensor faces, and air out freshly printed parts before installing gas sensors. Avoid glue, silicone, solvent residue or foam near sensing openings. PETG outgassing and sensor response are not qualified.
-- Position away from direct sunlight and heat sources. Compare enclosed temperature readings with open air after thermal equilibrium. Physical fit, cable routing, thermal bias, VOC baseline, airflow and RF performance remain hardware acceptance checks.
+1. Print both parts in unfilled warm off-white PETG as exported, with a 0.4 mm nozzle, 0.20 mm layers, three walls, 15% infill and supports off. Remove strings in the grooves. Check the bed face on a flat surface.
+2. With USB facing you, align both tabs left of center. Try the empty lid, pressing over the tabs until the seam is even all around. Release one side at a time with a thin plastic pick in the seam. Stop if the rim whitens, cracks or stays bowed.
+3. With power unplugged, lower the MH into the rear pocket with its white terminal pointing right. Lower the intact stack vertically into all three slots. If already wired, guide the modules together with the MH leading and the slack loop clear of the walls. Confirm that pins clear the floor and the MH rests flat.
+4. Route the leads, check the three top lands, close the lid and insert USB. Support the case while connecting. Confirm that neither board rocks or lifts. For removal, unplug first, open upright, free the wire loop and lift by the board edges. Lift the stack before the MH or guide them out together. Never pull on the sensors or wires.
 
 ## Verification
 
-The compact native sources and subsequent edge finishing were edited and saved through the desktop bridge; the populated source remains open afterward.
+SolidCraft 0.51.2 reloaded both native files without timeline errors or warnings. The print design has 75 features and four fully constrained sketches. The populated model has 304 features and 12 fully constrained sketches, two enclosure solids and 74 reference bodies.
 
-- **Native geometry after edge finishing:** 107 healthy case features / 11 fully constrained sketches / two solids; 335 healthy assembly features / 19 fully constrained sketches / 76 bodies. Default printable geometry matches between sources: base **46,302.918 mm³**, lid **20,138.088 mm³**. Independent union-minus-round/chamfer expectations are **46,303.046 / 20,138.094 mm³**, within the 0.02% volume tolerance. Outside bounds are unchanged. The eight rigid joints remain fully constrained, without conflicts or floating components.
-- **Installed clearance, before edge finishing:** 70 conservative hardware boxes and 480 refined cubic-Bézier wire hulls were checked against both actual case solids: **1,100 hardware/wire-to-case pairs, zero interference, no unchecked pairs** after retrying one exhausted three-second pair budget. The base/lid pair was also clear. Wire hulls were expanded by 0.60001 mm to contain the 1.2 mm insulation; their boxes do not overlap unrelated hardware boxes. The antenna distance proof covers the new wires, not an all-metal RF keepout. The integral-floor beam repair and subsequent exterior rounds/chamfers remove material only, leaving the clearance-checked geometry a superset; they cannot introduce a new hard interference. This is not physical-fit qualification.
-- **Visual inspection:** finished print-pose isometric plus installed transparent isometric and top views. The desktop ends on the saved populated assembly.
-- **STLs:** each is one connected, closed, consistently outward-oriented edge/vertex-manifold shell. Bounds are **108 × 74 × 42 mm** for the base and **108 × 74 × 24.4 mm** for the lid; both are independently centred at Z=0. Mesh volumes match native geometry within 0.02%.
+- Base volume 25,868.446 mm³, lid 10,747.892 mm³. The checks integrate the rounded shell, sole, slopes, openings, grooves, saddles, tabs and stops independently. Linear tolerance is 0.002 mm, native volume tolerance 0.002% and STL volume tolerance 0.02%. These are numerical checks, separate from printed allowances.
+- The centered STLs have one connected, closed, outward-oriented manifold each. Bounds are 78 × 56 × 36.8 mm and 78 × 56 × 7.4 mm. In assembly coordinates, mesh subtraction in each direction gave zero difference for the base and under 0.001 mm³ for the lid.
+- A separate default fit check compared the installed case meshes against 66 rigid reference bounding boxes and eight curved wire meshes. It checked vertical insertion and removal, longitudinal plug travel, wire interference and sampled lid closure. Only the two beads overlapped the rim during closing. Both clear when seated. The study treats soldered components as a fixed subassembly and does not simulate wire flex or prove hand access.
+- OrcaSlicer with the Elegoo Centauri Carbon 0.4 mm standard profile and generic PETG reported no warnings and zero support material. Estimated model mass was 37.7 g, total filament 38.2 g and time 1 h 32 min. Layer review covered the foot transition, detent ramps, blind groove roofs, vent ends and USB roof. Check bridging and printed fit on a first pair.
 
-**Saved-source regression checks passed after edge finishing:** the case completed **52 states / 17 parameter endpoint walks**, and the populated assembly completed **55 states / 18 walks**, restoring all defaults. Checks cover timeline health without errors or warnings, fully constrained sketches, independent case volumes including the analytic round/chamfer subtraction, actual snap/USB geometry, PCB headroom, connected wire endpoints, component placements, eight rigid joints, and both centered manifold STLs. The supervised combined run completed successfully in **42 minutes**. Lid finishing is deliberately immediately after `Lid plate`, before its registration features and assembly placement: end-of-history corner picks produced geometry-fallback warnings when `case_length` changed. Physical print fit, release force, cable bend, thermal bias, VOC baseline and wireless performance remain untested hardware acceptance items.
-
-The currently installed CLI writes a newer native format than the desktop can read: use it for read-only checks, **not `--save` on these sources**, until the executable versions match. Continue native edits/saves through the desktop MCP bridge.
-
-`check.py` and `check_assembly.py` are read-only native checks, not design generators. Use them only after the saved native sources and exports reflect this geometry. From repository root, run under a finite, whole-group supervisor and the shared heavy-verification lock, for example:
+Run the read-only native and STL checks from the repository root with both exports present. They leave the saved designs unchanged.
 
 ```sh
-systemd-run --user --collect --wait --pipe --working-directory="$PWD" \
-  --unit="room-sensor-check-$(date +%s)-$$" \
-  --property=RuntimeMaxSec=60m --property=KillMode=control-group \
-  flock -w 60 "${XDG_RUNTIME_DIR:-/tmp}/omp-heavy-verification-${UID}.lock" \
+timeout --foreground 60m flock -w 60 "${XDG_RUNTIME_DIR:-/tmp}/omp-heavy-verification-${UID}.lock" \
   sh -c 'python3 models/room_ambient_sensor/check.py && python3 models/room_ambient_sensor/check_assembly.py'
 ```
-
-Regenerate missing STL exports from the saved case-only native design, exporting only the base and lid. Center each mesh independently in XY and place its minimum Z at 0. Never export the populated assembly wholesale or include hardware/reference bodies. The currently installed CLI must not save either native source.

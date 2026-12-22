@@ -326,7 +326,7 @@ def inspect_saved(path, walk, case_names):
 
 def main():
     total = 0
-    for filename, default in (("tb_4311.solidcraft", 120), ("tb_4316.solidcraft", 175)):
+    for filename, default in (("tb_4311.sc", 120), ("tb_4316.sc", 175)):
         heights = (120, 175, 120) + ((175,) if default == 175 else ())
         states = inspect_saved(
             HERE.parent / "auer_toolbox_pro" / filename, (("tb_height", heights),), ("tb_Case",),
@@ -334,7 +334,7 @@ def main():
         for state, height in zip(states, (default,) + heights, strict=True):
             check_toolbox(state, "tb_", height)
         total += len(states)
-    states = inspect_saved(HERE / "rolling_cupboard_columns.solidcraft", (
+    states = inspect_saved(HERE / "rolling_cupboard_columns.sc", (
         ("bay_w", (304, 308)), ("tool_bay_w", (304, 308)),
         ("frame_d", (440, 460, 448)), ("head_gap", (19, 18)), ("tool_gap", (4, 3)),
     ), tuple(f"Tool_{i:02}_Case" for i in range(1, len(TOOL_HEIGHTS) + 1)))
