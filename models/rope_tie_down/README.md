@@ -64,3 +64,5 @@ timeout --signal=TERM --kill-after=10s 15m \
 ```
 
 Requires installed `solidcraft-cli` and Python stdlib only. Re-export the STL after editing the native design. The export check expects the delivered default wall-screw dimensions.
+
+Sync test: this line checks the website update and will be removed.
